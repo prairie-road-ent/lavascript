@@ -1,5 +1,5 @@
 import { _programSyntax__lavascript_ } from "./Syntax.js";
-import { _irrelevantNull_, _uninitializedNull_ } from "./general.js";
+import { _null__irrelevant_, _uninitializedNull_ } from "./general.js";
 import { makeSyntaxLateralNode__program } from "./SyntaxLateralNode.js";
 
 function makeSyntaxGraph__program({
@@ -54,12 +54,11 @@ function makeSyntaxGraph__token({
 function getSyntaxGraph__program({
   programSyntax,
 }) {
-  return programSyntax.syntax_updateLateralOptions({
-    precedingSyntaxGraph: _irrelevantNull_,
-    precedingLateralOptionsResult: _irrelevantNull_,
-    remainingSyntaxLateralNodes: _irrelevantNull_,
-    inheritedOptionGraph: _irrelevantNull_,
-    selfLateralOptionsResult: [],
+  return programSyntax.syntax_deriveLateralOptions({
+    precedingSyntaxGraph: _null__irrelevant_,
+    precedingLateralOptionsResult: _null__irrelevant_,
+    remainingSyntaxLateralNodes: _null__irrelevant_,
+    inheritedOptionGraph: _null__irrelevant_,
     selfSyntaxLateralNode: makeSyntaxLateralNode__program({
       lateralNode_syntax: programSyntax,
     }),

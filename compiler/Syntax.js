@@ -1,8 +1,9 @@
 import {
-  updateLateralOptions__declaration_startBlock,
-  updateLateralOptions__program,
-  updateLateralOptions__set_declarations,
-} from "./updateLateralOptions.js";
+  deriveLateralOptions__body_base,
+  deriveLateralOptions__declaration_startBlock,
+  deriveLateralOptions__program,
+  deriveLateralOptions__set_declarations,
+} from "./deriveLateralOptions.js";
 
 function makeSyntax__program({
   syntax_key,
@@ -10,7 +11,7 @@ function makeSyntax__program({
 }) {
   return {
     __kind: "Syntax_Program",
-    syntax_updateLateralOptions: updateLateralOptions__program,
+    syntax_deriveLateralOptions: deriveLateralOptions__program,
     syntax_key,
     program_declarations,
   };
@@ -22,7 +23,7 @@ function makeSyntax__set_declarations({
 }) {
   return {
     __kind: "Syntax_Set_Declarations",
-    syntax_updateLateralOptions: updateLateralOptions__set_declarations,
+    syntax_deriveLateralOptions: deriveLateralOptions__set_declarations,
     syntax_key,
     set_elements,
   };
@@ -35,7 +36,7 @@ function makeSyntax__set_statements({
 }) {
   return {
     __kind: "Syntax_Set_Statements",
-    syntax_updateLateralOptions: todo,
+    syntax_deriveLateralOptions: todo,
     syntax_key,
     set_elements,
   };
@@ -49,7 +50,7 @@ function makeSyntax__body_base({
 }) {
   return {
     __kind: "Syntax_Body_Base",
-    syntax_updateLateralOptions: todo,
+    syntax_deriveLateralOptions: deriveLateralOptions__body_base,
     syntax_key,
     base_startDelimiter,
     base_endDelimiter,
@@ -72,7 +73,7 @@ function makeSyntax__token_static_keyword({
 }) {
   return {
     __kind: "Syntax_Token_Static_Keyword",
-    syntax_updateLateralOptions: todo,
+    syntax_deriveLateralOptions: todo,
     syntax_key,
     static_asciiString,
   };
@@ -104,7 +105,7 @@ function makeSyntax__declaration_startBlock() {
   return {
     __kind: "Syntax_Declaration_StartBlock",
     syntax_key: "declaration_startBlock",
-    syntax_updateLateralOptions: updateLateralOptions__declaration_startBlock,
+    syntax_deriveLateralOptions: deriveLateralOptions__declaration_startBlock,
     declaration_keyword: _SyntaxMap__keywords_.__start__,
     startBlock_body: makeSyntax__body_base({
       syntax_key: "startBlock_body",
