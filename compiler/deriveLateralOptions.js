@@ -50,7 +50,7 @@ function deriveLateralOptions__program({
 }
 
 // set syntax doesn't map to a syntax graph. it evaporates during syntax graph compilation with each individual element getting its own graph in place of the set
-function deriveLateralOptions__set({
+function deriveLateralOptions__set_cyclic({
   selfSyntaxLateralNode,
   inheritedBlockBodyGraph,
   remainingLayerSyntaxLateralNodes,
@@ -72,6 +72,29 @@ function deriveLateralOptions__set({
         .syntax_deriveLateralOptions({
           remainingLayerSyntaxLateralNodes: _null__irrelevant_,
           precedingSyntaxGraph,
+          inheritedBlockBodyGraph,
+          precedingLateralOptionsResult,
+          selfSyntaxLateralNode: makeSyntaxLateralNode__layer_terminal({
+            lateralNode_syntax: someElementSyntax,
+          }),
+        });
+    });
+}
+
+function deriveLateralOptions__set_expressions({
+  //precedingSyntaxGraph,
+  selfSyntaxLateralNode,
+  inheritedBlockBodyGraph,
+  precedingLateralOptionsResult,
+}) {
+  selfSyntaxLateralNode
+    .lateralNode_syntax
+    .set_elements
+    .forEach((someElementSyntax) => {
+      someElementSyntax
+        .syntax_deriveLateralOptions({
+          remainingLayerSyntaxLateralNodes: _null__irrelevant_,
+          precedingSyntaxGraph: _null__irrelevant_,
           inheritedBlockBodyGraph,
           precedingLateralOptionsResult,
           selfSyntaxLateralNode: makeSyntaxLateralNode__layer_terminal({
@@ -185,16 +208,15 @@ function pullForwardPossibleLateralOptions__optional({
     .push(...selfLateralOptionsResult);
 }
 
-function __deriveLateralOptions__layer_setElement({
+function __deriveLateralOptions__layer_setElement_cyclic({
   precedingLateralOptionsResult,
   selfSyntaxLateralNode,
   precedingSyntaxGraph,
   inheritedBlockBodyGraph,
   entryTokenLateralNode,
   entryTokenRemainingLayerSyntaxLateralNodes,
-  // remainingLayerSyntaxLateralNodes,
 }) {
-  // setElements always return to precedingSyntaxGraph thus they have no lateral options themselves
+  // cyclic setElements return to precedingSyntaxGraph thus they have no lateral options themselves
   const layerLateralOptions = [];
   precedingLateralOptionsResult.push(
     makeSyntaxGraph__layer({
@@ -215,6 +237,38 @@ function __deriveLateralOptions__layer_setElement({
   );
 }
 
+// expression elements are assumed to always be the terminal element in a layer
+function __deriveLateralOptions__layer_setElement_expression({
+  precedingLateralOptionsResult,
+  selfSyntaxLateralNode,
+  entryTokenLateralNode,
+  inheritedBlockBodyGraph,
+  entryTokenRemainingLayerSyntaxLateralNodes,
+  // remainingLayerSyntaxLateralNodes,
+  // precedingSyntaxGraph
+}) {
+  const emptyLayerLateralOptions = [];
+  const syntaxGraphResult = makeSyntaxGraph__layer({
+    graph_syntax: selfSyntaxLateralNode
+      .lateralNode_syntax,
+    graph_lateralOptions: emptyLayerLateralOptions,
+    graph_lateralTokenMap: selfSyntaxLateralNode
+      .lateralNode_getLateralTokenMap({
+        lateralOptions: emptyLayerLateralOptions,
+      }),
+    layer_entryToken: deriveEntryTokenGraph({
+      entryTokenLateralNode,
+      inheritedBlockBodyGraph,
+      entryTokenRemainingLayerSyntaxLateralNodes,
+    }),
+    layer_return: _null__uninitialized_,
+  });
+  syntaxGraphResult
+    .layer_return = syntaxGraphResult;
+  precedingLateralOptionsResult
+    .push(syntaxGraphResult);
+}
+
 function deriveEntryTokenGraph({
   entryTokenLateralNode,
   inheritedBlockBodyGraph,
@@ -230,6 +284,29 @@ function deriveEntryTokenGraph({
       remainingLayerSyntaxLateralNodes:
         entryTokenRemainingLayerSyntaxLateralNodes,
     });
+}
+
+function deriveLateralOptions__literal({
+  selfSyntaxLateralNode,
+  precedingLateralOptionsResult,
+  remainingLayerSyntaxLateralNodes,
+}) {
+  __deriveLateralOptions__layer_linear({
+    // precedingSyntaxGraph,
+    inheritedBlockBodyGraph: _null__irrelevant_,
+    entryTokenRemainingLayerSyntaxLateralNodes: _null__irrelevant_,
+    pullForwardPossibleLateralOptions__:
+      pullForwardPossibleLateralOptions__noOperation,
+    selfSyntaxLateralNode,
+    precedingLateralOptionsResult,
+    remainingLayerSyntaxLateralNodes,
+    layerSyntaxGraphResult: {},
+    entryTokenLateralNode: makeSyntaxLateralNode__token_terminal({
+      lateralNode_syntax: selfSyntaxLateralNode
+        .lateralNode_syntax
+        .literal_token,
+    }),
+  });
 }
 
 function deriveLateralOptions__token({
@@ -269,7 +346,7 @@ function deriveLateralOptions__declaration_startBlock({
   selfSyntaxLateralNode,
   precedingLateralOptionsResult,
 }) {
-  __deriveLateralOptions__layer_setElement({
+  __deriveLateralOptions__layer_setElement_cyclic({
     // selfLateralOptionsResult,
     // remainingSyntaxLateralNodes,
     inheritedBlockBodyGraph: _null__irrelevant_,
@@ -292,16 +369,50 @@ function deriveLateralOptions__declaration_startBlock({
 }
 
 function deriveLateralOptions__statement_declaration_data({
-  // TODO
+  precedingSyntaxGraph,
+  selfSyntaxLateralNode,
+  precedingLateralOptionsResult,
 }) {
+  __deriveLateralOptions__layer_setElement_cyclic({
+    // selfLateralOptionsResult,
+    // remainingSyntaxLateralNodes,
+    inheritedBlockBodyGraph: _null__irrelevant_, // dont think this is relevant
+    precedingSyntaxGraph,
+    selfSyntaxLateralNode,
+    precedingLateralOptionsResult,
+    entryTokenLateralNode: makeSyntaxLateralNode__token_forward({
+      lateralNode_syntax: selfSyntaxLateralNode
+        .lateralNode_syntax
+        .declaration_keyword,
+    }),
+    entryTokenRemainingLayerSyntaxLateralNodes: [
+      makeSyntaxLateralNode__token_forward({
+        lateralNode_syntax: selfSyntaxLateralNode
+          .lateralNode_syntax
+          .data_name,
+      }),
+      makeSyntaxLateralNode__token_forward({
+        lateralNode_syntax: selfSyntaxLateralNode
+          .lateralNode_syntax
+          .data_assignmentDelimiter,
+      }),
+      makeSyntaxLateralNode__layer_terminal({
+        lateralNode_syntax: selfSyntaxLateralNode
+          .lateralNode_syntax
+          .data_expressions,
+      }),
+    ],
+  });
 }
 
 export {
   deriveLateralOptions__body,
   deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
+  deriveLateralOptions__literal,
   deriveLateralOptions__program,
-  deriveLateralOptions__set,
+  deriveLateralOptions__set_cyclic,
+  deriveLateralOptions__set_expressions,
   deriveLateralOptions__statement_declaration_data,
   deriveLateralOptions__token,
 };

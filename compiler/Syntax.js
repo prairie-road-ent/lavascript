@@ -2,8 +2,10 @@ import {
   deriveLateralOptions__body,
   deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
+  deriveLateralOptions__literal,
   deriveLateralOptions__program,
-  deriveLateralOptions__set,
+  deriveLateralOptions__set_cyclic,
+  deriveLateralOptions__set_expressions,
   deriveLateralOptions__statement_declaration_data,
   deriveLateralOptions__token,
 } from "./deriveLateralOptions.js";
@@ -16,10 +18,10 @@ import {
 import {
   _asciiCodes__bodyAsciiCodes_name_,
   _asciiCodes__digits_,
-  _asciiCodes__uppercaseLetters_,
   _asciiCodes__initialAsciiCodes_name_dataFunction_,
   _asciiCodes__initialAsciiCodes_number_,
   _asciiCodes__stringContent_,
+  _asciiCodes__uppercaseLetters_,
   _AsciiMap__glyphCodes_,
   _AsciiMap__glyphStrings_,
 } from "./Ascii.js";
@@ -59,13 +61,25 @@ function handleNewSyntaxNode__program(
   }
 }
 
-function makeSyntax__set({
+function makeSyntax__set_cyclic({
   syntax_key,
   set_elements,
 }) {
   return {
-    __kind: "Syntax_Set",
-    syntax_deriveLateralOptions: deriveLateralOptions__set,
+    __kind: "Syntax_Set_Cyclic",
+    syntax_deriveLateralOptions: deriveLateralOptions__set_cyclic,
+    syntax_key,
+    set_elements,
+  };
+}
+
+function makeSyntax__set_expressions({
+  syntax_key,
+  set_elements,
+}) {
+  return {
+    __kind: "Syntax_Set_Expressions",
+    syntax_deriveLateralOptions: deriveLateralOptions__set_expressions,
     syntax_key,
     set_elements,
   };
@@ -103,6 +117,18 @@ function makeSyntax__body_inherited({
   };
 }
 
+function makeSyntax__literal({
+  syntax_key,
+  literal_token,
+}) {
+  return {
+    __kind: "Syntax_Literal",
+    syntax_deriveLateralOptions: deriveLateralOptions__literal,
+    syntax_key,
+    literal_token,
+  };
+}
+
 function makeSyntax__token_static({
   syntax_key,
   static_asciiString,
@@ -118,8 +144,8 @@ function makeSyntax__token_static({
 }
 
 function pushInitialAsciiCodes__static({
-  selfSyntax,
   terminalAsciiCodesResult,
+  selfSyntax,
 }) {
   terminalAsciiCodesResult
     .push(
@@ -146,8 +172,8 @@ function makeSyntax__token_dynamic_name({
 }
 
 function pushInitialAsciiCodes__dynamic_name({
-  selfSyntax,
   terminalAsciiCodesResult,
+  selfSyntax,
 }) {
   terminalAsciiCodesResult
     .push(
@@ -159,7 +185,7 @@ function pushInitialAsciiCodes__dynamic_name({
 function makeSyntax__token_dynamic_number() {
   return {
     __kind: "Syntax_Token_Dynamic_Number",
-    syntax_key: "literal_number",
+    syntax_key: "number",
     syntax_deriveLateralOptions: deriveLateralOptions__token,
     token_spreadOnTokenMap: spreadOnTokenMap__dynamic_number,
     token_pushInitialAsciiCodes: pushInitialAsciiCodes__dynamic_number,
@@ -170,10 +196,10 @@ function makeSyntax__token_dynamic_number() {
   };
 }
 
-function pushInitialAsciiCodes__dynamic_number(
-  selfSyntax,
+function pushInitialAsciiCodes__dynamic_number({
   terminalAsciiCodesResult,
-) {
+  selfSyntax,
+}) {
   terminalAsciiCodesResult
     .push(
       ...selfSyntax
@@ -197,8 +223,8 @@ function makeSyntax__token_dynamic_string({
 }
 
 function pushInitialAsciiCodes__dynamic_string({
-  selfSyntax,
   terminalAsciiCodesResult,
+  selfSyntax,
 }) {
   terminalAsciiCodesResult
     .push(
@@ -247,22 +273,35 @@ const _SyntaxMap__dynamicTokens_ = {
     name_initialAsciiCodes: _asciiCodes__uppercaseLetters_,
     name_bodyAsciiCodes: _asciiCodes__bodyAsciiCodes_name_,
   }),
-  __literal_number__: makeSyntax__token_dynamic_number(),
-  __literal_string_singleQuote__: makeSyntax__token_dynamic_string({
-    syntax_key: "literal_string_singleQuote",
+  __number__: makeSyntax__token_dynamic_number(),
+  __string_singleQuote__: makeSyntax__token_dynamic_string({
+    syntax_key: "string_singleQuote",
     string_delimiterAsciiCode: _AsciiMap__glyphCodes_
       .__singleQuote__,
   }),
-  __literal_string_doubleQuote__: makeSyntax__token_dynamic_string({
-    syntax_key: "literal_string_doubleQuote",
+  __string_doubleQuote__: makeSyntax__token_dynamic_string({
+    syntax_key: "string_doubleQuote",
     string_delimiterAsciiCode: _AsciiMap__glyphCodes_
       .__doubleQuote__,
   }),
 };
 
+const _SyntaxMap__literals_ = {
+  __string_doubleQuote__: makeSyntax__literal({
+    syntax_key: "literal_string_doubleQuote",
+    literal_token: _SyntaxMap__dynamicTokens_
+      .__string_doubleQuote__,
+  }),
+  __string_singleQuote__: makeSyntax__literal({
+    syntax_key: "literal_string_singleQuote",
+    literal_token: _SyntaxMap__dynamicTokens_
+      .__string_singleQuote__,
+  }),
+};
+
 const _programSyntax__lavascript_ = makeSyntax__program({
   syntax_key: "program_lavascript",
-  program_declarations: makeSyntax__set({
+  program_declarations: makeSyntax__set_cyclic({
     syntax_key: "declarations_program",
     set_elements: [
       makeSyntax__declaration_startBlock(),
@@ -290,7 +329,7 @@ function makeSyntax__declaration_startBlock() {
         .__leftCurlyBrace__,
       body_endDelimiter: _SyntaxMap__delimiters_
         .__rightCurlyBrace__,
-      body_statements: makeSyntax__set({
+      body_statements: makeSyntax__set_cyclic({
         syntax_key: "startBlock_statements",
         set_elements: [
           makeSyntax__statement_declaration_data(),
@@ -304,7 +343,7 @@ function initializeSyntaxNodeResult__startBlock() {
   return {
     __kind: "SyntaxNode_Declaration_StartBlock",
     __declaration: true,
-   	declaration_key: "declaration_startBlock",
+    declaration_key: "declaration_startBlock",
     block_body: _null__uninitialized_,
   };
 }
@@ -313,12 +352,8 @@ function handleNewSyntaxNode__startBlock(
   startBlockSyntaxNodeResult,
   newSyntaxNode,
 ) {
-  if (newSyntaxNode.__blockBody) {
-    startBlockSyntaxNodeResult
-      .block_body = newSyntaxNode;
-  } else {
-    throw "invalid path: handleNewSyntaxNode__startBlock";
-  }
+  startBlockSyntaxNodeResult
+    .block_body = newSyntaxNode;
 }
 
 function initializeSyntaxNodeResult__startBlock_body() {
@@ -334,10 +369,12 @@ function handleNewToken__startBlock_body() {
 }
 
 function handleNewSyntaxNode__startBlock_body(
-  baseSyntaxNodeResult,
-  currentSyntaxNodeResult,
+  bodySyntaxNodeResult,
+  newStatementSyntaxNode,
 ) {
-  // TODO
+  bodySyntaxNodeResult
+    .body_statements
+    .push(newStatementSyntaxNode);
 }
 
 function makeSyntax__statement_declaration_data() {
@@ -346,38 +383,57 @@ function makeSyntax__statement_declaration_data() {
     syntax_key: "statement_declaration_data",
     syntax_deriveLateralOptions:
       deriveLateralOptions__statement_declaration_data,
-    base_initializeSyntaxNodeResult: initializeSyntaxNodeResult__statement_declaration_data,
+    base_initializeSyntaxNodeResult:
+      initializeSyntaxNodeResult__statement_declaration_data,
     base_handleNewToken: handleNewToken__statement_declaration_data,
     base_handleNewSyntaxNode: handleNewSyntaxNode__statement_declaration_data,
     declaration_keyword: _SyntaxMap__keywords_
       .__data__,
     data_name: _SyntaxMap__dynamicTokens_
       .__name_dataFunction__,
-    data_assignmentDelimiter: _SyntaxMap__delimiters_.__equals__,
-    data_expressions: makeSyntax__set({
+    data_assignmentDelimiter: _SyntaxMap__delimiters_
+      .__equals__,
+    data_expressions: makeSyntax__set_expressions({
       syntax_key: "dataDeclaration_expressions",
       set_elements: [
-        // TODO
+        _SyntaxMap__literals_
+          .__string_doubleQuote__,
+        _SyntaxMap__literals_
+          .__string_singleQuote__,
       ],
     }),
   };
 }
 
 function initializeSyntaxNodeResult__statement_declaration_data() {
-	return {
-		__kind: 'SyntaxNode_Statement_Declaration_Data',
-		node_key: null, // TODO
-		data_name: _null__uninitialized_,
-		data_value: _null__uninitialized_
-	}
+  return {
+    __kind: "SyntaxNode_Statement_Declaration_Data",
+    data_name: _null__uninitialized_,
+    data_value: _null__uninitialized_,
+  };
 }
 
-function handleNewToken__statement_declaration_data() {
-	// TODO
+function handleNewToken__statement_declaration_data(
+  parseState,
+) {
+  const newTokenSyntaxKey = parseState.currentGraph.graph_syntax.syntax_key;
+  if (newTokenSyntaxKey === "name_dataFunction") {
+    parseState
+      .currentSyntaxNodeResult
+      .declaration_name = String.fromCharCode(
+        ...parseState.tokenAsciiCodes,
+      );
+  } else if (newTokenSyntaxKey === "delimiter_equals") {
+    // no operation
+  }
 }
 
-function handleNewSyntaxNode__statement_declaration_data() {
-	// TODO
+function handleNewSyntaxNode__statement_declaration_data(
+  syntaxNodeResult__statement_declaration_data,
+  newSyntaxNode__expression,
+) {
+  syntaxNodeResult__statement_declaration_data
+    .data_value = newSyntaxNode__expression;
 }
 
 export { _programSyntax__lavascript_ };

@@ -203,12 +203,10 @@ function handleParseMatch__newToken(
           parseState.tokenMapActionCode,
         )
       ];
-  // TODO handle new token
   parseState
     .currentBaseGraph
     .graph_syntax
     .base_handleNewToken(parseState);
-  ///
   resetTokenParseState(parseState);
   updateParseState(parseState);
 }
@@ -253,7 +251,6 @@ function handleParseMatch__startLayer(
             .tokenMapActionCode,
         )
       ];
-  // TODO initialize syntax node result
   parseState
     .syntaxNodeResultStack
     .push(
@@ -267,7 +264,6 @@ function handleParseMatch__startLayer(
       .base_initializeSyntaxNodeResult(
         parseState,
       );
-  ///
   parseState
     .currentGraph = parseState
       .currentBaseGraph
@@ -312,7 +308,6 @@ function handleParseMatch__finishLayer(
     .currentBaseGraph = parseState
       .baseGraphStack
       .pop();
-  // TODO submit base parse result
   const baseSyntaxNodeResult = parseState
     .syntaxNodeResultStack
     .pop();
@@ -326,7 +321,6 @@ function handleParseMatch__finishLayer(
     );
   parseState
     .currentSyntaxNodeResult = baseSyntaxNodeResult;
-  ///
   resetTokenParseState(parseState);
   updateParseState(parseState);
 }
@@ -386,6 +380,7 @@ export {
   _TokenMapAction__finishLayer_,
   _TokenMapAction__newToken_,
   _TokenMapAction__skipGlyph_,
+  _TokenMapAction__nextGlyph_,
   _TokenMapAction__startLayer_,
   _tokenMapActions__handleParseMatch_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
