@@ -1,4 +1,6 @@
-import { _null__uninitialized_ } from "./general.js";
+import { _null__irrelevant_, _null__uninitialized_ } from "./general.js";
+import { _tokenMapColumnTemplate_ } from "./LateralTokenMap.js";
+import { resetTokenParseState, updateParseState } from "./parseProgram.js";
 
 const {
   _actionCodeBaseValueOffset_,
@@ -8,6 +10,7 @@ const {
   _TokenMapAction__newToken_,
   _TokenMapAction__startLayer_,
   _TokenMapAction__finishLayer_,
+  _tokenMapActions__handleParseMatch_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
 } = getTokenMapActionConstants();
 
@@ -30,7 +33,7 @@ function getTokenMapActionConstants() {
       action_baseValue: 3,
       action_shiftedBaseValue: _null__uninitialized_,
     }),
-    makeTokenMapAction__startToken({
+    makeTokenMapAction__startLayer({
       action_baseValue: 4,
       action_shiftedBaseValue: _null__uninitialized_,
     }),
@@ -49,6 +52,11 @@ function getTokenMapActionConstants() {
             .action_baseValue,
         });
     });
+  const _tokenMapActions__handleParseMatch_ = tokenMapActions
+    .map((someTokenMapAction) =>
+      someTokenMapAction
+        .action_handleParseMatch
+    );
   const _tokenMapActions__handleSpreadToken__token_static__nextGlyph_ =
     tokenMapActions
       .map((someTokenMapAction) =>
@@ -71,17 +79,32 @@ function getTokenMapActionConstants() {
     _TokenMapAction__newToken_,
     _TokenMapAction__startLayer_,
     _TokenMapAction__finishLayer_,
+    _tokenMapActions__handleParseMatch_,
     _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
   };
+}
+
+function getShiftedBaseValue({
+  actionCodeBaseValueOffset,
+  actionBaseValue,
+}) {
+  return actionBaseValue << actionCodeBaseValueOffset;
 }
 
 function makeTokenMapAction__tokenError() {
   return {
     __kind: "TokenMapAction_TokenError",
+    action_handleParseMatch: handleParseMatch__tokenError,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__encodeNextGlyphActionInNewColumn,
     action_baseValue: 0,
     action_shiftedBaseValue: _null__irrelevant_,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__tokenError(spreadState) {
+
+  throw "token error";
 }
 
 function makeTokenMapAction__skipGlyph({
@@ -90,34 +113,59 @@ function makeTokenMapAction__skipGlyph({
 }) {
   return {
     __kind: "TokenMapAction_SkipGlyph",
+    action_handleParseMatch: handleParseMatch__skipGlyph,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__setNextTokenMapColumnOffset,
     skipGlyph_getTokenMapActionCode: getSkipGlyphTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__skipGlyph(
+  parseState,
+) {
+  parseState
+    .tokenMapColumnOffset = getActionCodeData(
+      parseState.tokenMapActionCode,
+    );
 }
 
 function getSkipGlyphTokenMapActionCode({
   selfTokenMapColumnOffset,
 }) {
   return __getTokenMapActionCode({
-    shiftedActionBaseValue__:
-      _TokenMapAction__skipGlyph_.action_shiftedBaseValue,
+    shiftedActionBaseValue__: _TokenMapAction__skipGlyph_
+      .action_shiftedBaseValue,
     actionData: selfTokenMapColumnOffset,
   });
 }
 
-function makeTokenMapAction__skipGlyph({
+function makeTokenMapAction__nextGlyph({
   action_baseValue,
   action_shiftedBaseValue,
 }) {
   return {
     __kind: "TokenMapAction_NextGlyph",
-    skipGlyph_getTokenMapActionCode: getNextGlyphTokenMapActionCode,
+    action_handleParseMatch: handleParseMatch__nextGlyph,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__setNextTokenMapColumnOffset,
+    nextGlyph_getTokenMapActionCode: getNextGlyphTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__nextGlyph(
+  parseState,
+) {
+  parseState
+    .tokenMapColumnOffset = getActionCodeData(
+      parseState.tokenMapActionCode,
+    );
+  parseState
+    .tokenAsciiCodes
+    .push(parseState.moduleByteAsciiCode);
 }
 
 function getNextGlyphTokenMapActionCode({
@@ -136,11 +184,26 @@ function makeTokenMapAction__newToken({
 }) {
   return {
     __kind: "TokenMapAction_NewToken",
+    action_handleParseMatch: handleParseMatch__newToken,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__error,
     newToken_getTokenMapActionCode: getNewTokenTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__newToken(
+  parseState,
+) {
+  parseState
+    .currentGraph = parseState.currentGraph.graph_lateralOptions[
+      getActionCodeData(
+        parseState.tokenMapActionCode,
+      )
+    ];
+  resetTokenParseState(parseState);
+  updateParseState(parseState);
 }
 
 function getNewTokenTokenMapActionCode({
@@ -159,11 +222,28 @@ function makeTokenMapAction__startLayer({
 }) {
   return {
     __kind: "TokenMapAction_StartLayer",
+    action_handleParseMatch: handleParseMatch__startLayer,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__error,
     startLayer_getTokenMapActionCode: getStartLayerTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__startLayer(
+  parseState,
+) {
+  parseState
+    .baseGraphStack
+    .push(parseState.currentBaseGraph);
+  parseState
+    .currentBaseGraph = parseState.currentGraph
+      .graph_lateralOptions[getActionCodeData(parseState.tokenMapActionCode)];
+  parseState
+    .currentGraph = parseState.currentBaseGraph.layer_entryToken;
+  resetTokenParseState(parseState);
+  updateParseState(parseState);
 }
 
 function getStartLayerTokenMapActionCode({
@@ -182,11 +262,21 @@ function makeTokenMapAction__finishLayer({
 }) {
   return {
     __kind: "TokenMapAction_FinishLayer",
+    action_handleParseMatch: handleParseMatch__finishLayer,
+    action_handleSpreadToken__token_static__nextGlyph:
+      handleSpreadToken__token_static__nextGlyph__error,
     finishLayer_getTokenMapActionCode: getFinishLayerTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
-    action_handleSpreadToken__token_static__nextGlyph: null, // TODO
   };
+}
+
+function handleParseMatch__finishLayer(
+  parseState,
+) {
+  parseState.currentGraph = parseState.currentBaseGraph.layer_return;
+  parseState.currentBaseGraph = parseState.baseGraphStack.pop();
+  updateParseState(parseState);
 }
 
 function getFinishLayerTokenMapActionCode() {
@@ -204,6 +294,34 @@ function __getTokenMapActionCode({
   return shiftedActionBaseValue__ | actionData;
 }
 
+function handleSpreadToken__token_static__nextGlyph__encodeNextGlyphActionInNewColumn(
+  spreadState,
+  tokenMapResult,
+) {
+  spreadState
+    .tokenMapColumnOffset = tokenMapResult.length;
+  tokenMapResult
+    .push(..._tokenMapColumnTemplate_);
+  tokenMapResult[spreadState.tokenMapGlyphIndex] = _TokenMapAction__nextGlyph_
+    .nextGlyph_getTokenMapActionCode({
+      nextGlyphTokenMapColumnOffset: spreadState
+        .tokenMapColumnOffset,
+    });
+}
+
+function handleSpreadToken__token_static__nextGlyph__setNextTokenMapColumnOffset(
+  spreadState,
+) {
+  spreadState
+    .tokenMapColumnOffset = getActionCodeData(
+      spreadState.glyphActionCode,
+    );
+}
+
+function handleSpreadToken__token_static__nextGlyph__error() {
+  throw "handleSpreadToken__token_static__nextGlyph__error";
+}
+
 function getActionCodeBaseValue(actionCode) {
   return actionCode >> _actionCodeBaseValueOffset_;
 }
@@ -217,6 +335,7 @@ export {
   _TokenMapAction__newToken_,
   _TokenMapAction__skipGlyph_,
   _TokenMapAction__startLayer_,
+  _tokenMapActions__handleParseMatch_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
   getActionCodeBaseValue,
 };

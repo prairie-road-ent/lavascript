@@ -1,5 +1,5 @@
 import { _programSyntax__lavascript_ } from "./Syntax.js";
-import { _null__irrelevant_, _uninitializedNull_ } from "./general.js";
+import { _null__irrelevant_, _null__uninitialized_ } from "./general.js";
 import { makeSyntaxLateralNode__program } from "./SyntaxLateralNode.js";
 import {
   _TokenMapAction__newToken_,
@@ -51,7 +51,7 @@ function makeSyntaxGraph__token({
     graph_syntax,
     graph_lateralOptions,
     graph_lateralTokenMap,
-    child_leadingToken: _uninitializedNull_,
+    child_leadingToken: _null__uninitialized_,
   };
   tokenSyntaxGraphResult
     .child_leadingToken = tokenSyntaxGraphResult;
@@ -61,23 +61,25 @@ function makeSyntaxGraph__token({
 function getSyntaxGraph__program({
   programSyntax,
 }) {
-  return programSyntax.syntax_deriveLateralOptions({
-    precedingSyntaxGraph: _null__irrelevant_,
-    precedingLateralOptionsResult: _null__irrelevant_,
-    remainingSyntaxLateralNodes: _null__irrelevant_,
-    inheritedOptionGraph: _null__irrelevant_,
-    selfSyntaxLateralNode: makeSyntaxLateralNode__program({
-      lateralNode_syntax: programSyntax,
-    }),
-  });
+  return programSyntax
+    .syntax_deriveLateralOptions({
+      precedingSyntaxGraph: _null__irrelevant_,
+      precedingLateralOptionsResult: _null__irrelevant_,
+      remainingSyntaxLateralNodes: _null__irrelevant_,
+      inheritedOptionGraph: _null__irrelevant_,
+      selfSyntaxLateralNode: makeSyntaxLateralNode__program({
+        lateralNode_syntax: programSyntax,
+      }),
+    });
 }
 
-const _programSyntaxGraph__lavascript_ = getSyntaxGraph__program_lavascript({
+const _programSyntaxGraph__lavascript_ = getSyntaxGraph__program({
   programSyntax: _programSyntax__lavascript_,
 });
 
 export {
   _programSyntaxGraph__lavascript_,
   makeSyntaxGraph__layer,
+  makeSyntaxGraph__program,
   makeSyntaxGraph__token,
 };

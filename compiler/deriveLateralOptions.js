@@ -1,5 +1,9 @@
 import { getLateralTokenMap__forward } from "./LateralTokenMap.js";
-import { getSyntaxGraph__layer, getSyntaxGraph__token } from "./SyntaxGraph.js";
+import {
+  makeSyntaxGraph__layer,
+  makeSyntaxGraph__program,
+  makeSyntaxGraph__token,
+} from "./SyntaxGraph.js";
 import {
   makeSyntaxLateralNode__layer_forward,
   makeSyntaxLateralNode__layer_terminal,
@@ -190,7 +194,7 @@ function __deriveLateralOptions__layer_setElement({
   entryTokenRemainingLayerSyntaxLateralNodes,
   // remainingLayerSyntaxLateralNodes,
 }) {
-  // NOTE: setElements always return to precedingSyntaxGraph thus they have no lateral options themselves
+  // setElements always return to precedingSyntaxGraph thus they have no lateral options themselves
   const layerLateralOptions = [];
   precedingLateralOptionsResult.push(
     makeSyntaxGraph__layer({
@@ -220,7 +224,7 @@ function deriveEntryTokenGraph({
     .lateralNode_syntax
     .syntax_deriveLateralOptions({
       precedingSyntaxGraph: _null__irrelevant_,
-      precedingLateralOptionsResult: _null__irrelevant_,
+      precedingLateralOptionsResult: [],
       inheritedBlockBodyGraph,
       selfSyntaxLateralNode: entryTokenLateralNode,
       remainingLayerSyntaxLateralNodes:
@@ -242,7 +246,7 @@ function deriveLateralOptions__token({
   });
   const tokenLateralOptionsResult = [];
   selfSyntaxLateralNode
-    .lateralNode_deriveNextLateralTokenOptions({
+    .lateralNode_deriveNextLateralOptions({
       inheritedBlockBodyGraph,
       remainingLayerSyntaxLateralNodes,
       selfSyntaxGraph: tokenSyntaxGraphResult,
@@ -257,6 +261,7 @@ function deriveLateralOptions__token({
       });
   precedingLateralOptionsResult
     .push(tokenSyntaxGraphResult);
+  return tokenSyntaxGraphResult;
 }
 
 function deriveLateralOptions__declaration_startBlock({
@@ -276,8 +281,8 @@ function deriveLateralOptions__declaration_startBlock({
         .lateralNode_syntax
         .declaration_keyword,
     }),
-    entryTokenRemainingLateralOptionsResult: [
-      makeSyntaxGraph__layer_terminal({
+    entryTokenRemainingLayerSyntaxLateralNodes: [
+      makeSyntaxLateralNode__layer_terminal({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
           .startBlock_body,
@@ -292,4 +297,5 @@ export {
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
   deriveLateralOptions__set,
+  deriveLateralOptions__token,
 };

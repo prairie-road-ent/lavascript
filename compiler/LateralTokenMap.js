@@ -3,7 +3,10 @@ import {
   _asciiCodes__whitespace_,
   _AsciiMap__glyphCodes_,
 } from "./Ascii.js";
-import { _TokenMapAction__finishLayer_ } from "./TokenMapAction.js";
+import {
+  _TokenMapAction__finishLayer_,
+  _TokenMapAction__skipGlyph_,
+} from "./TokenMapAction.js";
 
 const _tokenMapColumnTemplate_ = new Uint32Array(
   Object.keys(_AsciiMap__glyphCodes_).length,
@@ -25,14 +28,14 @@ function getLateralTokenMap__forward({
   lateralOptions
     .forEach((someOptionGraph, optionGraphIndex) => {
       someOptionGraph
-        .graph_leadingToken
+        .child_leadingToken
         .graph_syntax
         .token_spreadOnTokenMap({
           tokenMapResult,
           associatedOptionGraph: someOptionGraph,
           associatedOptionIndex: optionGraphIndex,
           selfSyntax: someOptionGraph
-            .graph_leadingToken
+            .child_leadingToken
             .graph_syntax,
         });
     });
@@ -60,4 +63,8 @@ function getLateralTokenMap__terminal(
   return _terminalLateralTokenMap_;
 }
 
-export { getLateralTokenMap__forward, getLateralTokenMap__terminal };
+export {
+  _tokenMapColumnTemplate_,
+  getLateralTokenMap__forward,
+  getLateralTokenMap__terminal,
+};

@@ -1,4 +1,7 @@
-import { getLateralTokenMap__forward } from "./LateralTokenMap.js";
+import {
+  getLateralTokenMap__forward,
+  getLateralTokenMap__terminal,
+} from "./LateralTokenMap.js";
 import { _null__irrelevant_ } from "./general.js";
 
 function makeSyntaxLateralNode__program({
@@ -29,7 +32,7 @@ function makeSyntaxLateralNode__set_forward({
   return {
     __kind: "SyntaxLateralNode_Set_Forward",
     lateralNode_getLateralTokenMap: _null__irrelevant_,
-    lateralNode_deriveNextLateralOptions: deriveLateralOptions__forward,
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
     lateralNode_syntax,
   };
 }
@@ -56,50 +59,24 @@ function makeSyntaxLateralNode__layer_terminal({
   };
 }
 
-function makeSyntaxLateralNode__token_static_forward({
+function makeSyntaxLateralNode__token_forward({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Token_Static_Forward",
+    __kind: "SyntaxLateralNode_Token_Forward",
     lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
     lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
-    token_spreadOnTokenMap: todo, // TODO
     lateralNode_syntax,
   };
 }
 
-function makeSyntaxLateralNode__token_static_terminal({
+function makeSyntaxLateralNode__token_terminal({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Token_Static_Terminal",
+    __kind: "SyntaxLateralNode_Token_Terminal",
     lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__terminal,
     lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
-    token_spreadOnTokenMap: todo, // TODO
-    lateralNode_syntax,
-  };
-}
-
-function makeSyntaxLateralNode__token_dynamic_forward({
-  lateralNode_syntax,
-}) {
-  return {
-    __kind: "SyntaxLateralNode_Token_Dynamic_Forward",
-    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
-    lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
-    token_spreadOnTokenMap: todo, // TODO
-    lateralNode_syntax,
-  };
-}
-
-function makeSyntaxLateralNode__token_dynamic_terminal({
-  lateralNode_syntax,
-}) {
-  return {
-    __kind: "SyntaxLateralNode_Token_Dynamic_Terminal",
-    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__terminal,
-    lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
-    token_spreadOnTokenMap: todo, // TODO
     lateralNode_syntax,
   };
 }
@@ -121,7 +98,7 @@ function deriveNextLateralOptions__forward({
   nextSyntaxLateralNode
     .lateralNode_syntax
     .syntax_deriveLateralOptions({
-      inheritedBodyBlockGraph,
+      inheritedBlockBodyGraph,
       precedingSyntaxGraph: selfSyntaxGraph,
       selfSyntaxLateralNode: nextSyntaxLateralNode,
       precedingLateralOptionsResult: selfLateralOptionsResult,
