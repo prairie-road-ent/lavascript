@@ -255,14 +255,17 @@ function traceToken__dataFunctionName({
           spreadState,
           bodyLoopTokenMapColumnOffset,
         });
-      } else (
+      } else if (
         _TokenMapAction__tokenError_.action_baseValue ===
           spreadState.actionCodeBaseValue
       ) {
+        // is this correct (has in only encode on tokenError or are there cases where i need to overwrite preexisting action)
         tokenMapResult[spreadState.tokenMapGlyphIndex] =
           _TokenMapAction__nextGlyph_.nextGlyph_getTokenMapAction({
             nextGlyphTokenMapColumnOffset: bodyLoopTokenMapColumnOffset,
           });
+      } else {
+        throw "invalid path: traceToken__dataFunctionName (ii)";
       }
     });
 }
@@ -333,18 +336,30 @@ function spreadOnTokenMap__dynamic_string({
     .nextGlyph_getTokenMapActionCode({
       nextGlyphTokenMapColumnOffset: terminalColumnOffset,
     });
+  _asciiCodes__whitespace_
+    .forEach((somePostfixAsciiCode) => {
+      // optimistically write skipGlyph codes
+      tokenMapResult[
+        somePostfixAsciiCode + terminalColumnOffset
+      ] = _TokenMapAction__skipGlyph_
+        .skipGlyph_getTokenMapActionCode({
+          selfTokenMapColumnOffset: terminalColumnOffset
+        });
+    });
   const terminalAsciiCodes = getAssociatedOptionTerminalAsciiCodes({
     associatedOptionGraph,
   });
   terminalAsciiCodes
     .forEach((someTerminalAsciiCode) => {
       tokenMapResult[someTerminalAsciiCode + terminalColumnOffset] =
-        _TokenMapAction__newToken_
-          .newToken_getTokenMapActionCode({
+        associatedOptionGraph
+          .child_getTerminalTokenMapActionCode({
             associatedOptionIndex,
           });
     });
 }
+
+function spreadOnTokenMap__noOperation() {}
 
 function getAssociatedOptionTerminalAsciiCodes({
   associatedOptionGraph,
@@ -372,9 +387,11 @@ function getAssociatedOptionTerminalAsciiCodes({
 }
 
 export {
+  getAssociatedOptionTerminalAsciiCodes,
   spreadOnTokenMap__aggragation_dataFunctionName,
   spreadOnTokenMap__dynamic_name_model,
   spreadOnTokenMap__dynamic_number,
   spreadOnTokenMap__dynamic_string,
+  spreadOnTokenMap__noOperation,
   spreadOnTokenMap__static,
 };

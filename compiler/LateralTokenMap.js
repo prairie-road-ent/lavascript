@@ -8,8 +8,11 @@ import {
 import {
   _TokenMapAction__finishLayer_,
   _TokenMapAction__skipGlyph_,
+  _TokenMapAction__tokenError_,
+  getActionCodeBaseValue,
 } from "./TokenMapAction.js";
 import {
+  getAssociatedOptionTerminalAsciiCodes,
   spreadOnTokenMap__aggragation_dataFunctionName,
   spreadOnTokenMap__noOperation,
 } from "./spreadOnTokenMap.js";
@@ -46,12 +49,31 @@ function getLateralTokenMap__forward({
             .dataFunctionNameTokenAggragation
             .aggragation_spreadOnTokenMap =
               spreadOnTokenMap__aggragation_dataFunctionName;
-          const optionTerminalCodes = null; // TODO
+          const optionTerminalCodes = getAssociatedOptionTerminalAsciiCodes({
+            associatedOptionGraph: someLateralOption,
+          });
           optionTerminalCodes
             .forEach((someOptionTerminalCode) => {
-              lateralOptionGroupsResult
+              const existingActionCode = lateralOptionGroupsResult
                 .dataFunctionNameTokenAggragation
-                .aggragation_terminalActionCodes[someOptionTerminalCode] = null; // TODO
+                .aggragation_terminalActionCodes[someOptionTerminalCode];
+              const existingActionCodeBaseValue = getActionCodeBaseValue(
+                existingActionCode,
+              );
+              if (
+                _TokenMapAction__tokenError_.action_baseValue ===
+                  existingActionCodeBaseValue ||
+                _TokenMapAction__finishLayer_.action_baseValue ===
+                  existingActionCodeBaseValue
+              ) {
+                lateralOptionGroupsResult
+                  .dataFunctionNameTokenAggragation
+                  .aggragation_terminalActionCodes[someOptionTerminalCode] =
+                    someLateralOption
+                      .child_getTerminalTokenMapActionCode({
+                        associatedOptionIndex: lateralOptionIndex,
+                      });
+              }
             });
         } else {
           lateralOptionGroupsResult

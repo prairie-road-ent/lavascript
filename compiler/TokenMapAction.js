@@ -382,6 +382,7 @@ export {
   _TokenMapAction__nextGlyph_,
   _TokenMapAction__skipGlyph_,
   _TokenMapAction__startLayer_,
+  _TokenMapAction__tokenError_,
   _tokenMapActions__handleParseMatch_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
   getActionCodeBaseValue,

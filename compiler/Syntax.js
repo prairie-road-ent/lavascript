@@ -122,12 +122,28 @@ function makeSyntax__literal({
   literal_token,
 }) {
   return {
-    __kind: "Syntax_Literal",
+    __kind: "Syntax_Base_Layer_Literal",
     syntax_deriveLateralOptions: deriveLateralOptions__literal,
+    base_initializeSyntaxNodeResult: initializeSyntaxNodeResult__literal,
+    base_handleNewToken: handleNewToken__literal,
+    base_handleNewSyntaxNode: handleNewSyntaxNode__literal,
     syntax_key,
     literal_token,
   };
 }
+
+function initializeSyntaxNodeResult__literal(parseState) {
+  return {
+    __kind: "SyntaxNode_Literal",
+    literal_value: String.fromCharCode(
+      ...parseState.tokenAsciiCodes,
+    ),
+  };
+}
+
+function handleNewToken__literal() {}
+
+function handleNewSyntaxNode__literal() {}
 
 function makeSyntax__token_static({
   syntax_key,
@@ -150,8 +166,8 @@ function pushInitialAsciiCodes__static({
   terminalAsciiCodesResult
     .push(
       selfSyntax
-        .static_ascii
-        .charAt(0),
+        .static_asciiString
+        .charCodeAt(0),
     );
 }
 
@@ -271,7 +287,7 @@ const _SyntaxMap__keywords_ = {
 
 const _SyntaxMap__dynamicTokens_ = {
   __name_dataFunction__: makeSyntax__token_dynamic_name_dataFunction(),
-  __name_model__: makeSyntax__token_dynamic_name(),
+  __name_model__: makeSyntax__token_dynamic_name_model(),
   __number__: makeSyntax__token_dynamic_number(),
   __string_singleQuote__: makeSyntax__token_dynamic_string({
     syntax_key: "string_singleQuote",
@@ -419,7 +435,7 @@ function handleNewToken__statement_declaration_data(
   if (newTokenSyntaxKey === "name_dataFunction") {
     parseState
       .currentSyntaxNodeResult
-      .declaration_name = String.fromCharCode(
+      .data_name = String.fromCharCode(
         ...parseState.tokenAsciiCodes,
       );
   } else if (newTokenSyntaxKey === "delimiter_equals") {

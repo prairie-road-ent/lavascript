@@ -1,4 +1,4 @@
 
 start {
-	
+	data dawg = "howdy"
 }
