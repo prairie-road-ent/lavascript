@@ -6,10 +6,10 @@ import {
   getActionCodeBaseValue,
 } from "./TokenMapAction.js";
 import {
+  _asciiCodes__explicitValidSource_,
   _asciiCodes__stringContent_,
-  _asciiCodes__validSource_,
   _asciiCodes__whitespace_,
-  _AsciiMap__glyphCodes_
+  _AsciiMap__glyphCodes_,
 } from "./Ascii.js";
 import { _tokenMapColumnTemplate_ } from "./LateralTokenMap.js";
 
@@ -49,20 +49,30 @@ function spreadOnTokenMap__static({
     spreadState
       .glyphIndex = spreadState.glyphIndex + 1;
   }
+  const initialPostfixTokenMapColumnOffset = spreadState
+    .tokenMapColumnOffset;
+  spreadState
+    .tokenMapColumnOffset = tokenMapResult.length;
+  tokenMapResult
+    .push(..._tokenMapColumnTemplate_);
   _asciiCodes__whitespace_
     .forEach((somePostfixAsciiCode) => {
       spreadState
         .glyphAsciiCode = somePostfixAsciiCode;
-      spreadState
-        .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
-          spreadState.tokenMapColumnOffset;
       // optimistically write skipGlyph codes
-      tokenMapResult[spreadState.tokenMapGlyphIndex] =
-        _TokenMapAction__skipGlyph_
-          .skipGlyph_getTokenMapActionCode({
-            selfTokenMapColumnOffset: spreadState
-              .tokenMapColumnOffset,
-          });
+      tokenMapResult[
+        spreadState.glyphAsciiCode + initialPostfixTokenMapColumnOffset
+      ] = _TokenMapAction__skipGlyph_
+        .skipGlyph_getTokenMapActionCode({
+          selfTokenMapColumnOffset: initialPostfixTokenMapColumnOffset,
+        });
+      tokenMapResult[
+        spreadState.glyphAsciiCode + spreadState.tokenMapColumnOffset
+      ] = _TokenMapAction__skipGlyph_
+        .skipGlyph_getTokenMapActionCode({
+          selfTokenMapColumnOffset: spreadState
+            .tokenMapColumnOffset,
+        });
     });
   const terminalAsciiCodes = getAssociatedOptionTerminalAsciiCodes({
     associatedOptionGraph,
@@ -71,24 +81,194 @@ function spreadOnTokenMap__static({
     .forEach((someTerminalAsciiCode) => {
       spreadState
         .glyphAsciiCode = someTerminalAsciiCode;
-      spreadState
-        .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
-          spreadState.tokenMapColumnOffset;
-      tokenMapResult[spreadState.tokenMapGlyphIndex] = associatedOptionGraph
+      // NOTE in future may need to handle/support case where one static token completely traces another sttaic token and as such not optimistically write terminal codes in initialPostfixTokenMapColumn
+      tokenMapResult[
+        spreadState.glyphAsciiCode + initialPostfixTokenMapColumnOffset
+      ] = associatedOptionGraph
+        .child_getTerminalTokenMapActionCode({
+          associatedOptionIndex,
+        });
+      tokenMapResult[
+        spreadState.glyphAsciiCode + spreadState.tokenMapColumnOffset
+      ] = associatedOptionGraph
         .child_getTerminalTokenMapActionCode({
           associatedOptionIndex,
         });
     });
 }
 
-function spreadOnTokenMap__dynamic_name({
-  selfSyntax,
+function spreadOnTokenMap__aggragation_dataFunctionName({
   tokenMapResult,
-  associatedOptionGraph,
-  associatedOptionIndex,
+  selfAggragation,
 }) {
+  const bodyLoopTokenMapColumnOffset = tokenMapResult.length;
+  tokenMapResult
+    .push(..._tokenMapColumnTemplate_);
+  const terminalTokenMapColumnOffset = tokenMapResult.length;
+  tokenMapResult
+    .push(..._tokenMapColumnTemplate_);
+  _asciiCodes__whitespace_
+    .forEach((somePostfixCode) => {
+      selfAggragation
+        .aggragation_terminalActionCodes[somePostfixCode] =
+          _TokenMapAction__skipGlyph_
+            .skipGlyph_getTokenMapActionCode({
+              selfTokenMapColumnOffset: terminalTokenMapColumnOffset,
+            });
+    });
+  selfAggragation
+    .aggragation_terminalActionCodes
+    .forEach((someTerminalCode, terminalCodeIndex) => {
+      tokenMapResult[terminalCodeIndex + bodyLoopTokenMapColumnOffset] =
+        someTerminalCode;
+      tokenMapResult[terminalCodeIndex + terminalTokenMapColumnOffset] =
+        someTerminalCode;
+    });
+  selfAggragation
+    .aggragation_bodyAsciiCodes
+    .forEach((someBodyAsciiCode) => {
+      tokenMapResult[someBodyAsciiCode + bodyLoopTokenMapColumnOffset] =
+        _TokenMapAction__nextGlyph_
+          .nextGlyph_getTokenMapActionCode({
+            nextGlyphTokenMapColumnOffset: bodyLoopTokenMapColumnOffset,
+          });
+    });
+  const spreadState = {
+    glyphAsciiCode: null,
+    glyphActionCode: null,
+    actionCodeBaseValue: null,
+    tokenMapColumnOffset: 0,
+    tokenMapGlyphIndex: null,
+    staticTerminalColumn: false,
+  };
+  selfAggragation
+    .aggragation_initialAsciiCodes
+    .forEach((someInitialAsciiCode) => {
+      spreadState
+        .glyphAsciiCode = someInitialAsciiCode;
+      spreadState
+        .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
+          spreadState.tokenMapColumnOffset;
+      spreadState
+        .glyphActionCode = tokenMapResult[spreadState.tokenMapGlyphIndex];
+      spreadState
+        .actionCodeBaseValue = getActionCodeBaseValue(
+          spreadState.glyphActionCode,
+        );
+      if (
+        spreadState.actionCodeBaseValue ===
+          _TokenMapAction__nextGlyph_.action_baseValue
+      ) {
+        traceToken__dataFunctionName({
+          selfAggragation,
+          tokenMapResult,
+          spreadState,
+          bodyLoopTokenMapColumnOffset,
+        });
+      } else {
+        tokenMapResult[spreadState.glyphAsciiCode] = _TokenMapAction__nextGlyph_
+          .nextGlyph_getTokenMapActionCode({
+            nextGlyphTokenMapColumnOffset: bodyLoopTokenMapColumnOffset,
+          });
+      }
+    });
+}
+
+function traceToken__dataFunctionName({
+  selfAggragation,
+  tokenMapResult,
+  spreadState,
+  bodyLoopTokenMapColumnOffset,
+}) {
+  spreadState
+    .tokenMapColumnOffset = getActionCodeData(spreadState.glyphActionCode);
+  for (let someWhitespaceCode of _asciiCodes__whitespace_) {
+    spreadState
+      .glyphAsciiCode = someWhitespaceCode;
+    spreadState
+      .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
+        spreadState.tokenMapColumnOffset;
+    spreadState
+      .glyphActionCode = tokenMapResult[spreadState.tokenMapGlyphIndex];
+    spreadState
+      .actionCodeBaseValue = getActionCodeBaseValue(
+        spreadState.glyphActionCode,
+      );
+    if (spreadState.actionCodeBaseValue === _TokenMapAction_.__skipGlyph__) {
+      spreadState.staticTerminalColumn = true;
+      break;
+    } else if (
+      spreadState.actionCodeBaseValue ===
+        _TokenMapAcion_.__tokenError__.action_baseValue
+    ) {
+      spreadState.staticTerminalColumn = false;
+      break;
+    } else {
+      throw "invalid path: traceToken__dataFunctionName";
+    }
+  }
+  if (false === spreadState.staticTerminalColumn) {
+    selfAggragation
+      .aggragation_terminalActionCodes
+      .forEach((someTerminalActionCode, terminalCode) => {
+        spreadState
+          .glyphAsciiCode = terminalCode;
+        spreadState
+          .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
+            spreadState.tokenMapColumnOffset;
+        spreadState
+          .glyphActionCode = tokenMapResult[spreadState.tokenMapGlyphIndex];
+        spreadState
+          .actionCodeBaseValue = getActionCodeBaseValue(
+            spreadState.glyphActionCode,
+          );
+        if (
+          spreadState.actionCodeBaseValue ===
+            _TokenMapAction__tokenError_.action_baseValue
+        ) {
+          tokenMapResult[spreadState.tokenMapGlyphIndex] =
+            someTerminalActionCode;
+        }
+      });
+  }
+  selfAggragation
+    .aggragation_bodyAsciiCodes
+    .forEach((someBodyAsciiCode) => {
+      spreadState
+        .glyphAsciiCode = someBodyAsciiCode;
+      spreadState
+        .tokenMapGlyphIndex = spreadState.glyphAsciiCode +
+          spreadState.tokenMapColumnOffset;
+      spreadState
+        .glyphActionCode = tokenMapResult[spreadState.tokenMapGlyphIndex];
+      spreadState
+        .actionCodeBaseValue = getActionCodeBaseValue(
+          spreadState.glyphActionCode,
+        );
+      if (
+        _TokenMapAction__nextGlyph_.action_baseValue ===
+          spreadState.actionCodeBaseValue
+      ) {
+        traceToken__dataFunctionName({
+          selfAggragation,
+          tokenMapResult,
+          spreadState,
+          bodyLoopTokenMapColumnOffset,
+        });
+      } else (
+        _TokenMapAction__tokenError_.action_baseValue ===
+          spreadState.actionCodeBaseValue
+      ) {
+        tokenMapResult[spreadState.tokenMapGlyphIndex] =
+          _TokenMapAction__nextGlyph_.nextGlyph_getTokenMapAction({
+            nextGlyphTokenMapColumnOffset: bodyLoopTokenMapColumnOffset,
+          });
+      }
+    });
+}
+
+function spreadOnTokenMap__dynamic_name_model() {
   // TODO
-  // what are the terminal codes for a terminal associatedOption.graph_leadingToken (static)? is it all non-name glyphs in validSource set? no, because delimiters are the other static token type, but yes in the case it is a static name. in the case of a delimiter, it is valid though perhaps overly permissive though probably doesnt matter and is simpler to reason about to say all valid source glyphs except the delimiter itself since delimiters can be hugged.if we want to keep things even simpler we can basically map all valid source glyphs and then rely on some downstream lateralTokenMap to handle invalid matched glyphs or slightly more restrictive would be all valid source glyphs minus postfix glyphs. this wouldnt work on dynamic tokens but works on static tokens. dynamic tokens would require a more tailored set (for dynamic names => all valid source minus all valid name or more specically initial name glypphs, for strings it can be all valid source glyphs because strings are symmetrical with matching delimiters, numbers would be all valid source minus digits and hyphen, comments => TODO)
 }
 
 function spreadOnTokenMap__dynamic_number({
@@ -187,12 +367,13 @@ function getAssociatedOptionTerminalAsciiCodes({
           });
         return terminalAsciiCodesResult;
       }, [])
-    // lazily assign terminal glyph codes for terminal static token. basically target/write all glyphs including (overwrite) postfix glyphs (whitespace) with terminal codes in terminal column even if it doesnt make since. this works because static tokens are deterministic from the parsers view and any syntax errors can be handled downstream
-    : _asciiCodes__validSource_;
+    // lazily assign terminal glyph codes for terminal token. basically target/write all glyphs besides  postfix glyphs (whitespace) with terminal codes in terminal column even if it doesnt make since. this works because static tokens are deterministic from the parsers view and any syntax errors can be handled downstream
+    : _asciiCodes__explicitValidSource_;
 }
 
 export {
-  spreadOnTokenMap__dynamic_name,
+  spreadOnTokenMap__aggragation_dataFunctionName,
+  spreadOnTokenMap__dynamic_name_model,
   spreadOnTokenMap__dynamic_number,
   spreadOnTokenMap__dynamic_string,
   spreadOnTokenMap__static,

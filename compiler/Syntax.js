@@ -10,7 +10,7 @@ import {
   deriveLateralOptions__token,
 } from "./deriveLateralOptions.js";
 import {
-  spreadOnTokenMap__dynamic_name,
+  spreadOnTokenMap__dynamic_name_model,
   spreadOnTokenMap__dynamic_number,
   spreadOnTokenMap__dynamic_string,
   spreadOnTokenMap__static,
@@ -155,19 +155,26 @@ function pushInitialAsciiCodes__static({
     );
 }
 
-function makeSyntax__token_dynamic_name({
-  syntax_key,
-  name_initialAsciiCodes,
-  name_bodyAsciiCodes,
-}) {
+function makeSyntax__token_dynamic_name_dataFunction() {
   return {
-    __kind: "Syntax_Token_Dynamic_Name",
+    __kind: "Syntax_Token_Dynamic_Name_DataFunction",
+    syntax_key: "name_dataFunction",
     syntax_deriveLateralOptions: deriveLateralOptions__token,
-    token_spreadOnTokenMap: spreadOnTokenMap__dynamic_name,
     token_pushInitialAsciiCodes: pushInitialAsciiCodes__dynamic_name,
-    syntax_key,
-    name_initialAsciiCodes,
-    name_bodyAsciiCodes,
+    name_initialAsciiCodes: _asciiCodes__initialAsciiCodes_name_dataFunction_,
+    token_spreadOnTokenMap: _null__irrelevant_,
+  };
+}
+
+function makeSyntax__token_dynamic_name_model() {
+  return {
+    __kind: "Syntax_Token_Dynamic_Name_Model",
+    syntax_key: "name_model",
+    syntax_deriveLateralOptions: deriveLateralOptions__token,
+    token_pushInitialAsciiCodes: pushInitialAsciiCodes__dynamic_name,
+    token_spreadOnTokenMap: spreadOnTokenMap__dynamic_name_model,
+    name_initialAsciiCodes: _asciiCodes__uppercaseLetters_,
+    model_bodyAsciiCodes: _asciiCodes__bodyAsciiCodes_name_,
   };
 }
 
@@ -263,16 +270,8 @@ const _SyntaxMap__keywords_ = {
 };
 
 const _SyntaxMap__dynamicTokens_ = {
-  __name_dataFunction__: makeSyntax__token_dynamic_name({
-    syntax_key: "name_dataFunction",
-    name_initialAsciiCodes: _asciiCodes__initialAsciiCodes_name_dataFunction_,
-    name_bodyAsciiCodes: _asciiCodes__bodyAsciiCodes_name_,
-  }),
-  __name_model__: makeSyntax__token_dynamic_name({
-    syntax_key: "name_model",
-    name_initialAsciiCodes: _asciiCodes__uppercaseLetters_,
-    name_bodyAsciiCodes: _asciiCodes__bodyAsciiCodes_name_,
-  }),
+  __name_dataFunction__: makeSyntax__token_dynamic_name_dataFunction(),
+  __name_model__: makeSyntax__token_dynamic_name(),
   __number__: makeSyntax__token_dynamic_number(),
   __string_singleQuote__: makeSyntax__token_dynamic_string({
     syntax_key: "string_singleQuote",
@@ -436,4 +435,4 @@ function handleNewSyntaxNode__statement_declaration_data(
     .data_value = newSyntaxNode__expression;
 }
 
-export { _programSyntax__lavascript_ };
+export { _programSyntax__lavascript_, _SyntaxMap__dynamicTokens_ };

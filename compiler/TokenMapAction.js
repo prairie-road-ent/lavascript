@@ -379,8 +379,8 @@ function getActionCodeData(actionCode) {
 export {
   _TokenMapAction__finishLayer_,
   _TokenMapAction__newToken_,
-  _TokenMapAction__skipGlyph_,
   _TokenMapAction__nextGlyph_,
+  _TokenMapAction__skipGlyph_,
   _TokenMapAction__startLayer_,
   _tokenMapActions__handleParseMatch_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,

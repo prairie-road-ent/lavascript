@@ -213,10 +213,7 @@ const _asciiCodes__digits_ = [
   _AsciiMap__glyphCodes_.__9__,
 ];
 
-const _asciiCodes__validSource_ = [
-  _AsciiMap__glyphCodes_.__horizontalTab__,
-  _AsciiMap__glyphCodes_.__newLine__,
-  _AsciiMap__glyphCodes_.__space__,
+const _asciiCodes__explicitValidSource_ = [
   _AsciiMap__glyphCodes_.__doubleQuote__,
   _AsciiMap__glyphCodes_.__percent__,
   _AsciiMap__glyphCodes_.__ampersand__,
@@ -244,6 +241,11 @@ const _asciiCodes__validSource_ = [
   ..._asciiCodes__lowercaseLetters_,
   ..._asciiCodes__uppercaseLetters_,
   ..._asciiCodes__digits_,
+];
+
+const _asciiCodes__validSource_ = [
+  ..._asciiCodes__whitespace_,
+  ..._asciiCodes__explicitValidSource_,
 ];
 
 const _asciiCodes__stringContent_ = [
@@ -304,6 +306,7 @@ const _asciiCodes__bodyAsciiCodes_name_ = [
 export {
   _asciiCodes__bodyAsciiCodes_name_,
   _asciiCodes__digits_,
+  _asciiCodes__explicitValidSource_,
   _asciiCodes__initialAsciiCodes_name_dataFunction_,
   _asciiCodes__initialAsciiCodes_number_,
   _asciiCodes__stringContent_,
