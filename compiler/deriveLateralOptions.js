@@ -291,11 +291,17 @@ function deriveLateralOptions__declaration_startBlock({
   });
 }
 
+function deriveLateralOptions__statement_declaration_data({
+  // TODO
+}) {
+}
+
 export {
   deriveLateralOptions__body,
   deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
   deriveLateralOptions__set,
+  deriveLateralOptions__statement_declaration_data,
   deriveLateralOptions__token,
 };

@@ -4,7 +4,7 @@ import {
   _tokenMapActions__handleParseMatch_,
   getActionCodeBaseValue,
 } from "./TokenMapAction.js";
-import { _null__uninitialized_ } from './general.js'
+import { _null__uninitialized_ } from "./general.js";
 
 function parseProgram__lavascript__deno({
   programStartPath,
@@ -73,7 +73,7 @@ function __parseProgramModule({
     parseState
       .moduleByteIndex = parseState.moduleByteIndex + 1;
   }
-  console.log(parseState.currentSyntaxNodeResult)
+  console.log(parseState.currentSyntaxNodeResult);
 }
 
 function updateParseState(
