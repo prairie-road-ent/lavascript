@@ -4,6 +4,7 @@ const {
   _actionCodeBaseValueOffset_,
   _TokenMapAction__tokenError_,
   _TokenMapAction__finishLayer_,
+  _TokenMapAction__skipGlyph_,
 } = getTokenMapActionConstants();
 
 function getTokenMapActionConstants() {
@@ -13,8 +14,12 @@ function getTokenMapActionConstants() {
     actionCodeBaseValueBitSize;
   const tokenMapActions = [
     makeTokenMapAction__tokenError(),
-    makeTokenMapAction__finishLayer({
+    makeTokenMapAction__skipGlyph({
       action_baseValue: 1,
+      action_shiftedBaseValue: _null__uninitialized_,
+    }),
+    makeTokenMapAction__finishLayer({
+      action_baseValue: 2,
       action_shiftedBaseValue: _null__uninitialized_,
     }),
   ];
@@ -30,11 +35,13 @@ function getTokenMapActionConstants() {
     });
   const [
     _TokenMapAction__tokenError_,
+    _TokenMapAction__skipGlyph_,
     _TokenMapAction__finishLayer_,
   ] = tokenMapActions;
   return {
     _actionCodeBaseValueOffset_,
     _TokenMapAction__tokenError_,
+    _TokenMapAction__skipGlyph_,
     _TokenMapAction__finishLayer_,
   };
 }
@@ -45,6 +52,28 @@ function makeTokenMapAction__tokenError() {
     action_baseValue: 0,
     action_shiftedBaseValue: _null__irrelevant_,
   };
+}
+
+function makeTokenMapAction__skipGlyph({
+  action_baseValue,
+  action_shiftedBaseValue,
+}) {
+  return {
+    __kind: "TokenMapAction_SkipGlyph",
+    skipGlyph_getTokenMapActionCode: getSkipGlyphTokenMapActionCode,
+    action_baseValue,
+    action_shiftedBaseValue,
+  };
+}
+
+function getSkipGlyphTokenMapActionCode({
+  selfTokenMapColumnOffset,
+}) {
+  return __getTokenMapActionCode({
+    shiftedActionBaseValue__:
+      _TokenMapAction__finishLayer_.action_shiftedBaseValue,
+    actionData: selfTokenMapColumnOffset
+  });
 }
 
 function makeTokenMapAction__finishLayer({
@@ -82,4 +111,4 @@ function getActionCodeData(actionCode) {
   return actionCode & ((1 << _actionCodeBaseValueOffset_) - 1);
 }
 
-export { _TokenMapAction__finishLayer_ };
+export { _TokenMapAction__finishLayer_, _TokenMapAction__skipGlyph_ };
