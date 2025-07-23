@@ -1,0 +1,3 @@
+.environment/deno
+.environment/micro/backups/
+.environment/micro/buffers/
