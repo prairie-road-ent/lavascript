@@ -14,8 +14,8 @@ function __compileProgram({
   programStartPath,
 }) {
   var programModules = parseProgram__({
-    programStartPath
+    programStartPath,
   });
 }
 
-export { compileProgram__lavascript__deno }
+export { compileProgram__lavascript__deno };

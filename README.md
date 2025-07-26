@@ -7,4 +7,3 @@ aids in:
 - implementing clear levels of abstraction
 
 - making time to go outside and reenact the goonies as sloth
-

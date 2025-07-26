@@ -1,4 +1,3 @@
+const _programSyntaxGraph__lavascript_ = null;
 
-const _programSyntaxGraph__lavascript_ = null
-
-export { _programSyntaxGraph__lavascript_ }
+export { _programSyntaxGraph__lavascript_ };

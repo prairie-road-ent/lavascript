@@ -1,8 +1,7 @@
-
 function readModuleBytes__deno({
-	modulePath
+  modulePath,
 }) {
-	return Deno.readFile(modulePath)
+  return Deno.readFile(modulePath);
 }
 
-export { readModuleBytes__deno }
+export { readModuleBytes__deno };

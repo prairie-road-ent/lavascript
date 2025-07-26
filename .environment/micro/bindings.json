@@ -26,7 +26,7 @@
   "Alt-@": "SelectToEnd",
   "Alt-[": "PreviousSplit",
   "Alt-]": "NextSplit",
-	"Alt-Enter": "SpawnMultiCursorSelect",
-	"Alt-Backspace": "RemoveAllMultiCursors",
+  "Alt-Enter": "SpawnMultiCursorSelect",
+  "Alt-Backspace": "RemoveAllMultiCursors",
   "CtrlUnderscore": "lua:comment.comment"
 }

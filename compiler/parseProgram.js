@@ -1,27 +1,27 @@
-import { readModuleBytes__deno } from './deno.js'
-import { _programSyntaxGraph__lavascript_ } from './SyntaxGraph.js'
+import { readModuleBytes__deno } from "./deno.js";
+import { _programSyntaxGraph__lavascript_ } from "./SyntaxGraph.js";
 
 function parseProgram__lavascript__deno({
-	programStartPath
+  programStartPath,
 }) {
-	return __parseProgram({
-		parseProgramModule__: parseProgramModule__lavascript,
-		readModuleBytes__: readModuleBytes__deno,
-		programStartPath
-	})
+  return __parseProgram({
+    parseProgramModule__: parseProgramModule__lavascript,
+    readModuleBytes__: readModuleBytes__deno,
+    programStartPath,
+  });
 }
 
 async function __parseProgram({
-	parseProgramModule__,
-	readModuleBytes__,
-	programStartPath
+  parseProgramModule__,
+  readModuleBytes__,
+  programStartPath,
 }) {
-	var startModule = parseProgramModule__({
-		programStartPath,
-		moduleBytes: await readModuleBytes__({
-			modulePath: programStartPath
-		})
-	})	
+  var startModule = parseProgramModule__({
+    programStartPath,
+    moduleBytes: await readModuleBytes__({
+      modulePath: programStartPath,
+    }),
+  });
 }
 
 function parseProgramModule__lavascript({

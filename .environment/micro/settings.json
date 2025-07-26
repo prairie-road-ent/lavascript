@@ -1,7 +1,7 @@
 {
-    "colorscheme": "simple",
-    "diffgutter": true,
-    "reload": "auto",
-    "softwrap": true,
-    "tabsize": 2
+  "colorscheme": "simple",
+  "diffgutter": true,
+  "reload": "auto",
+  "softwrap": true,
+  "tabsize": 2
 }
