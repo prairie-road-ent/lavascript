@@ -1,5 +1,5 @@
-const _uninitializedNull_ = null;
+const _null__uninitialized_ = null;
 
-const _irrelevantNull_ = null;
+const _null__irrelevant_ = null;
 
-export { _irrelevantNull_, _uninitializedNull_ };
+export { _null__irrelevant_, _null__uninitialized_ };

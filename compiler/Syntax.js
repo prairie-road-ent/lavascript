@@ -1,7 +1,7 @@
 import {
+  updateLateralOptions__declaration_startBlock,
   updateLateralOptions__program,
   updateLateralOptions__set_declarations,
-  updateLateralOptions__declaration_startBlock
 } from "./updateLateralOptions.js";
 
 function makeSyntax__program({
@@ -41,6 +41,31 @@ function makeSyntax__set_statements({
   };
 }
 
+function makeSyntax__body_base({
+  syntax_key,
+  base_startDelimiter,
+  base_endDelimiter,
+  base_statements,
+}) {
+  return {
+    __kind: "Syntax_Body_Base",
+    syntax_updateLateralOptions: todo,
+    syntax_key,
+    base_startDelimiter,
+    base_endDelimiter,
+    base_statements,
+  };
+}
+
+function makeSyntax__body_inherited({
+  syntax_key,
+}) {
+  return {
+    __kind: "Syntax_Body_Inherited",
+    syntax_key,
+  };
+}
+
 function makeSyntax__token_static_keyword({
   syntax_key,
   static_asciiString,
@@ -52,6 +77,11 @@ function makeSyntax__token_static_keyword({
     static_asciiString,
   };
 }
+
+const _SyntaxMap__delimiters_ = {
+  __leftCurlyBrace__: null,
+  __rightCurlyBrace__: null,
+};
 
 const _SyntaxMap__keywords_ = {
   __start__: makeSyntax__token_static_keyword({
@@ -76,9 +106,11 @@ function makeSyntax__declaration_startBlock() {
     syntax_key: "declaration_startBlock",
     syntax_updateLateralOptions: updateLateralOptions__declaration_startBlock,
     declaration_keyword: _SyntaxMap__keywords_.__start__,
-    startBlock_body: makeSyntax__statementBody_base({
+    startBlock_body: makeSyntax__body_base({
       syntax_key: "startBlock_body",
-      body_statements: makeSyntax__set_statements({
+      base_startDelimiter: _SyntaxMap__delimiters_.__leftCurlyBrace__,
+      base_endDelimiter: _SyntaxMap__delimiters_.__rightCurlyBrace__,
+      base_statements: makeSyntax__set_statements({
         syntax_key: "startBlock_statements",
         set_elements: [],
       }),
@@ -86,6 +118,4 @@ function makeSyntax__declaration_startBlock() {
   };
 }
 
-export {
-  _programSyntax__lavascript_,
-};
+export { _programSyntax__lavascript_ };
