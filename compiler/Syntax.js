@@ -1,9 +1,10 @@
 import {
   deriveLateralOptions__body_base,
+  deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
   deriveLateralOptions__set_declarations,
-  deriveLateralOptions__token
+  deriveLateralOptions__token,
 } from "./deriveLateralOptions.js";
 
 function makeSyntax__program({
@@ -64,7 +65,7 @@ function makeSyntax__body_inherited({
 }) {
   return {
     __kind: "Syntax_Body_Inherited",
-    syntax_deriveLateralOptions: TODO,
+    syntax_deriveLateralOptions: deriveLateralOptions__body_inherited,
     syntax_key,
   };
 }
@@ -81,9 +82,27 @@ function makeSyntax__token_static_keyword({
   };
 }
 
+function makeSyntax__token_static_token({
+  syntax_key,
+  static_asciiString,
+}) {
+  return {
+    __kind: "Syntax_Token_Static_Token",
+    syntax_deriveLateralOptions: deriveLateralOptions__token,
+    syntax_key,
+    static_asciiString,
+  };
+}
+
 const _SyntaxMap__delimiters_ = {
-  __leftCurlyBrace__: null,
-  __rightCurlyBrace__: null,
+  __leftCurlyBrace__: makeSyntax__token_static_token({
+    syntax_key: "delimiter_leftbCurlyBrace",
+    static_asciiString: _AsciiMap__glyphString_.__leftCurlyBrace__,
+  }),
+  __rightCurlyBrace__: makeSyntax__token_static_token({
+    syntax_key: "delimiter_rightCurlyBrace",
+    static_asciiString: _AsciiMap__glyphString_.__rightCurlyBrace__,
+  }),
 };
 
 const _SyntaxMap__keywords_ = {

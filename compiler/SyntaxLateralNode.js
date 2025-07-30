@@ -12,13 +12,13 @@ function makeSyntaxLateralNode__program({
   };
 }
 
-function makeSyntaxLateralNode__set_solo({
+function makeSyntaxLateralNode__set_declarations({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Set_Solo",
-    lateralNode_deriveNextLateralOptions: _null__irrelevant_,
-    lateralNode_getLateralTokenMap: _null__irrelevant_,    
+    __kind: "SyntaxLateralNode_Set_Declarations",
+    lateralNode_getLateralTokenMap: _null__irrelevant_,
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__noOperation,
     lateralNode_syntax,
   };
 }
@@ -29,7 +29,7 @@ function makeSyntaxLateralNode__set_forward({
   return {
     __kind: "SyntaxLateralNode_Set_Forward",
     lateralNode_getLateralTokenMap: _null__irrelevant_,
-	lateralNode_deriveNextLateralOptions: deriveLateralOptions__forward,      
+    lateralNode_deriveNextLateralOptions: deriveLateralOptions__forward,
     lateralNode_syntax,
   };
 }
@@ -62,7 +62,7 @@ function makeSyntaxLateralNode__tokens_forward({
   return {
     __kind: "SyntaxLateralNode_Token_Forward",
     lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
-        lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
+    lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
     lateralNode_syntax,
   };
 }
@@ -73,15 +73,17 @@ function makeSyntaxLateralNode__token_terminal({
   return {
     __kind: "SyntaxLateralNode_Token_Terminal",
     lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__terminal,
-        lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
+    lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
     lateralNode_syntax,
   };
 }
 
+function deriveNextLateralOptions__noOperation() {}
+
 function deriveNextLateralOptions__terminal() {}
 
 function deriveNextLateralOptions__forward({
-	selfSyntaxGraph,
+  selfSyntaxGraph,
   inheritedBlockBodyGraph,
   selfLateralOptionsResult,
   remainingLayerSyntaxLateralNodes,
@@ -91,14 +93,14 @@ function deriveNextLateralOptions__forward({
     ...nextRemainingLayerSyntaxLateralNodes
   ] = remainingLayerSyntaxLateralNodes;
   nextSyntaxLateralNode
-  	.lateralNode_syntax
-  	.syntax_deriveLateralOptions({
-  		inheritedBodyBlockGraph,
-			precedingSyntaxGraph: selfSyntaxGraph,
-			selfSyntaxLateralNode: nextSyntaxLateralNode,
-			precedingLateralOptionsResult: selfLateralOptionsResult,
-			remainingLayerSyntaxLateralNodes: nextRemainingLayerSyntaxLateralNodes
-  	})
+    .lateralNode_syntax
+    .syntax_deriveLateralOptions({
+      inheritedBodyBlockGraph,
+      precedingSyntaxGraph: selfSyntaxGraph,
+      selfSyntaxLateralNode: nextSyntaxLateralNode,
+      precedingLateralOptionsResult: selfLateralOptionsResult,
+      remainingLayerSyntaxLateralNodes: nextRemainingLayerSyntaxLateralNodes,
+    });
 }
 
 export {
@@ -106,7 +108,7 @@ export {
   makeSyntaxLateralNode__layer_terminal,
   makeSyntaxLateralNode__program,
   makeSyntaxLateralNode__set_forward,
-  makeSyntaxLateralNode__set_solo,
+  makeSyntaxLateralNode__set_declarations,
   makeSyntaxLateralNode__token_forward,
   makeSyntaxLateralNode__token_terminal,
 };
