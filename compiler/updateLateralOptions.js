@@ -3,8 +3,10 @@ import { getSyntaxGraph__layer, getSyntaxGraph__token } from "./SyntaxGraph.js";
 import {
   makeSyntaxLateralNode__layer_forward,
   makeSyntaxLateralNode__layer_terminal,
-  makeSyntaxLateralNode__set,
-  makeSyntaxLateralNode__setElement,
+  makeSyntaxLateralNode__set_forward,
+  makeSyntaxLateralNode__set_solo,
+  makeSyntaxLateralNode__token_forward,
+  makeSyntaxLateralNode__token_terminal,
 } from "./SyntaxLateralNode.js";
 import { _null__irrelevant_, _null__uninitialized_ } from "./general.js";
 
@@ -17,24 +19,23 @@ function deriveLateralOptions__program({
     graph_lateralOptions: _null__uninitialized_,
     graph_lateralTokenMap: _null__uninitialized_,
   });
-  const programLateralOptionsResult = []
+  const programLateralOptionsResult = [];
   selfSyntaxLateralNode
     .lateralNode_syntax
     .program_declarations
     .syntax_deriveLateralOptions({
-      selfLateralOptionsResult: _null__irrelevant_,
       inheritedBlockBodyGraph: _null__irrelevant_,
-      remainingSyntaxLateralNodes: _null__irrelevant_,
+      remainingLayerSyntaxLateralNodes: _null__irrelevant_,
       precedingSyntaxGraph: programSyntaxGraphResult,
       precedingLateralOptionsResult: programLateralOptionsResult,
-      selfSyntaxLateralNode: makeSyntaxLateralNode__set({
+      selfSyntaxLateralNode: makeSyntaxLateralNode__set_solo({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
           .program_declarations,
       }),
     });
   programSyntaxGraphResult
-  	.graph_lateralOptions = programLateralOptionsResult
+    .graph_lateralOptions = programLateralOptionsResult;
   programSyntaxGraphResult
     .graph_lateralTokenMap = selfSyntaxLateralNode
       .lateralNode_getLateralTokenMap({
@@ -44,38 +45,36 @@ function deriveLateralOptions__program({
   return programSyntaxGraphResult;
 }
 
-// set syntax doesn't map to a syntax graph. it evaporates during syntax graph compilation
-function deriveLateralOptions__set_declarations({
+// set syntax doesn't map to a syntax graph. it evaporates during syntax graph compilation with each individual element getting its own graph in place of the set
+function deriveLateralOptions__set({
   selfSyntaxLateralNode,
+  inheritedBlockBodyGraph,
+  remainingLayerSyntaxLateralNodes,
   precedingSyntaxGraph,
   precedingLateralOptionsResult,
 }) {
   selfSyntaxLateralNode
+    .lateralNode_deriveNextLateralOptions({
+    	selfSyntaxGraph: _null__irrelevant_,
+      inheritedBlockBodyGraph,
+      remainingLayerSyntaxLateralNodes,
+      selfLateralOptionsResult: precedingLateralOptionsResult,
+    });
+  selfSyntaxLateralNode
     .lateralNode_syntax
     .set_elements
     .forEach((someElementSyntax) => {
-      someElementSyntax.syntax_deriveLateralOptions({
-        remainingLayerSyntaxLateralNodes: _null__irrelevant_,
-        inheritedBlockBodyGraph: _null__irrelevant_, // ???
-        selfLateralOptionsResult: _null__irrelevant_, // ???
-        precedingSyntaxGraph,
-        precedingLateralOptionsResult,
-        selfSyntaxLateralNode: makeSyntaxLateralNode__setElement({
-          lateralNode_syntax: someElementSyntax,
-        }),
-      });
+      someElementSyntax
+        .syntax_deriveLateralOptions({
+          remainingLayerSyntaxLateralNodes: _null__irrelevant_,
+          precedingSyntaxGraph,
+          inheritedBlockBodyGraph,
+          precedingLateralOptionsResult,
+          selfSyntaxLateralNode: makeSyntaxLateralNode__layer_terminal({
+            lateralNode_syntax: someElementSyntax,
+          }),
+        });
     });
-}
-
-function deriveLateralOptions__set_statements({
-  selfSyntaxLateralNode,
-  precedingSyntaxGraph,
-  precedingLateralOptionsResult,
-}) {
-  // TODO todo deriveNextLateralOptions
-  __deriveLateralOptions__set({
-    // todo TODO
-  });
 }
 
 function deriveLateralOptions__body_base({
@@ -86,24 +85,25 @@ function deriveLateralOptions__body_base({
   const blockBaseGraphResult = {};
   __deriveLateralOptions__layer_linear({
     // precedingSyntaxGraph,
-    pullForwardPossibleLateralOptions__: pullForwardPossibleLateralOptions__noOperation,
+    pullForwardPossibleLateralOptions__:
+      pullForwardPossibleLateralOptions__noOperation,
     selfSyntaxLateralNode,
     precedingLateralOptionsResult,
     remainingLayerSyntaxLateralNodes,
     layerSyntaxGraphResult: blockBaseGraphResult,
     inheritedBlockBodyGraph: blockBaseGraphResult,
-    entryTokenLateralNode: makeSyntaxLateralNode__layer_forward({
+    entryTokenLateralNode: makeSyntaxLateralNode__token_forward({
       lateralNode_syntax: selfSyntaxLateralNode
         .lateralNode_syntax
         .base_startDelimiter,
     }),
     entryTokenRemainingLayerSyntaxLateralNodes: [
-      makeSyntaxLateralNode__layer_forward({
+      makeSyntaxLateralNode__set_forward({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
           .base_statements,
       }),
-      makeSyntaxLateralNode__layer_terminal({
+      makeSyntaxLateralNode__token_terminal({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
           .base_endDelimiter,
@@ -113,7 +113,7 @@ function deriveLateralOptions__body_base({
 }
 
 function __deriveLateralOptions__layer_linear({
-	// precedingSyntaxGraph,
+  // precedingSyntaxGraph,
   // NOTE: layerSyntaxGraphResult is needed to accomodate inheritedBlockBodyGraph configuration from body_base
   layerSyntaxGraphResult,
   selfSyntaxLateralNode,
@@ -131,8 +131,8 @@ function __deriveLateralOptions__layer_linear({
       graph_syntax: selfSyntaxLateralNode
         .lateralNode_syntax,
       layer_entryToken: deriveEntryTokenGraph({
-        inheritedBlockBodyGraph,
         entryTokenLateralNode,
+        inheritedBlockBodyGraph,
         entryTokenRemainingLayerSyntaxLateralNodes,
       }),
       graph_lateralOptions: _null__uninitialized_,
@@ -144,6 +144,7 @@ function __deriveLateralOptions__layer_linear({
     .lateralNode_deriveNextLateralOptions({
       inheritedBlockBodyGraph,
       remainingLayerSyntaxLateralNodes,
+      selfSyntaxGraph: layerSyntaxGraphResult,
       selfLateralOptionsResult: layerLateralOptionsResult,
     });
   layerSyntaxGraphResult
@@ -153,8 +154,9 @@ function __deriveLateralOptions__layer_linear({
       .lateralNode_getLateralTokenMap({
         lateralOptions: layerLateralOptionsResult,
       });
-  precedingLateralOptionsResult.push(layerSyntaxGraphResult);
-    // NOTE: the lnvocation location of pullForward could matter though for now its being done after self is pushed to precedingLateralOptions because the flow feels more correct and having options map to their defined order makes more sense but their is potential for a bug to manifest in the case that a dynamic name token is optional in a layer (outside the context of a setElement) and the options that are pull forward are after the name token which is expected but the problem would be that getLateralTokenMap functions are dumb in that they spread tokens in the order that they are in the options array thus when spreading the dynamic name token it would fail to trace the paths in case of overlap of the options that were pull forward because they would be after the dynamic name token
+  precedingLateralOptionsResult
+    .push(layerSyntaxGraphResult);
+  // NOTE: the lnvocation location of pullForward could matter though for now its being done after self is pushed to precedingLateralOptions because the flow feels more correct and having options map to their defined order makes more sense but their is potential for a bug to manifest in the case that a dynamic name token is optional in a layer (outside the context of a setElement) and the options that are pull forward are after the name token which is expected but the problem would be that getLateralTokenMap functions are dumb in that they spread tokens in the order that they are in the options array thus when spreading the dynamic name token it would fail to trace the paths in case of overlap of the options that were pull forward because they would be after the dynamic name token
   pullForwardPossibleLateralOptions__({
     precedingLateralOptionsResult,
     selfLateralOptionsResult: layerLateralOptionsResult,
@@ -164,10 +166,11 @@ function __deriveLateralOptions__layer_linear({
 function pullForwardPossibleLateralOptions__noOperation() {}
 
 function pullForwardPossibleLateralOptions__optional({
-	precedingLateralOptionsResult,
-	selfLateralOptionsResult
+  precedingLateralOptionsResult,
+  selfLateralOptionsResult,
 }) {
-	precedingLateralOptionsResult.push(...selfLateralOptionsResult)
+  precedingLateralOptionsResult
+    .push(...selfLateralOptionsResult);
 }
 
 function __deriveLateralOptions__layer_setElement({
@@ -177,10 +180,9 @@ function __deriveLateralOptions__layer_setElement({
   inheritedBlockBodyGraph,
   entryTokenLateralNode,
   entryTokenRemainingLayerSyntaxLateralNodes,
-  // NOTE: setElements always return to precedingSyntaxGraph thus they have no lateral options themselves
-  // selfLateralOptionsResult,
   // remainingLayerSyntaxLateralNodes,
 }) {
+  // NOTE: setElements always return to precedingSyntaxGraph thus they have no lateral options themselves
   const layerLateralOptions = [];
   precedingLateralOptionsResult.push(
     makeSyntaxGraph__layer({
@@ -193,8 +195,8 @@ function __deriveLateralOptions__layer_setElement({
           lateralOptions: layerLateralOptions,
         }),
       layer_entryToken: deriveEntryTokenGraph({
-        inheritedBlockBodyGraph,
         entryTokenLateralNode,
+        inheritedBlockBodyGraph,
         entryTokenRemainingLayerSyntaxLateralNodes,
       }),
     }),
@@ -206,14 +208,7 @@ function deriveEntryTokenGraph({
   inheritedBlockBodyGraph,
   entryTokenRemainingLayerSyntaxLateralNodes,
 }) {
-  const entryTokenGraphResult = makeSyntaxGraph__token({
-    graph_syntax: entryTokenLateralNode
-      .lateralNode_syntax,
-    graph_lateralOptions: _null__uninitialized_,
-    graph_lateralTokenMap: _null__uninitialized_,
-  });
-  const entryTokenLateralOptionsResult = [];
-  entryTokenLateralNode
+  return entryTokenLateralNode
     .lateralNode_syntax
     .syntax_deriveLateralOptions({
       precedingSyntaxGraph: _null__irrelevant_,
@@ -222,16 +217,38 @@ function deriveEntryTokenGraph({
       selfSyntaxLateralNode: entryTokenLateralNode,
       remainingLayerSyntaxLateralNodes:
         entryTokenRemainingLayerSyntaxLateralNodes,
-      selfLateralOptionsResult: entryTokenLateralOptionsResult,
     });
-  entryTokenGraphResult
-    .graph_lateralOptions = entryTokenLateralOptionsResult;
-  entryTokenGraphResult
-    .graph_lateralTokenMap = entryTokenLateralNode
-      .lateralNode_getLateralTokenMap({
-        lateralOptions: entryTokenLateralOptionsResult,
-      });
-  return entryTokenGraphResult;
+}
+
+function deriveLateralOptions__token({
+	selfSyntaxLateralNode,
+	inheritedBlockBodyGraph,
+	precedingLateralOptionsResult,
+	remainingLayerSyntaxLateralNodes
+}) {
+	const tokenSyntaxGraphResult = makeSyntaxGraph__token({
+		graph_syntax: selfSyntaxLateralNode
+			.lateralNode_syntax,
+		graph_lateralOptions: _null__uninitialized_,
+		graph_lateralTokenMap: _null__uninitialized_
+	})
+	const tokenLateralOptionsResult = []
+	selfSyntaxLateralNode
+		.lateralNode_deriveNextLateralTokenOptions({
+			inheritedBlockBodyGraph,
+			remainingLayerSyntaxLateralNodes,
+			selfSyntaxGraph: tokenSyntaxGraphResult,			
+			selfLateralOptionsResult: tokenLateralOptionsResult,
+		})
+	tokenSyntaxGraphResult
+		.graph_lateralOptions = tokenLateralOptionsResult
+	tokenSyntaxGraphResult
+		.graph_lateralTokenMap = selfSyntaxLateralNode
+			.lateralNode_getLateralTokenMap({
+				lateralOptions: tokenLateralOptionsResult
+			})
+	precedingLateralOptionsResult
+		.push(tokenSyntaxGraphResult)
 }
 
 function deriveLateralOptions__declaration_startBlock({
@@ -246,7 +263,7 @@ function deriveLateralOptions__declaration_startBlock({
     precedingSyntaxGraph,
     selfSyntaxLateralNode,
     precedingLateralOptionsResult,
-    entryTokenLateralNode: makeSyntaxLateralNode__layer_forward({
+    entryTokenLateralNode: makeSyntaxLateralNode__token_forward({
       lateralNode_syntax: selfSyntaxLateralNode
         .lateralNode_syntax
         .declaration_keyword,
@@ -265,5 +282,5 @@ export {
   deriveLateralOptions__body_base,
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
-  deriveLateralOptions__set_declarations,
+  deriveLateralOptions__set,
 };

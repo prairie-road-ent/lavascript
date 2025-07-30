@@ -3,6 +3,7 @@ import {
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
   deriveLateralOptions__set_declarations,
+  deriveLateralOptions__token
 } from "./deriveLateralOptions.js";
 
 function makeSyntax__program({
@@ -23,7 +24,7 @@ function makeSyntax__set_declarations({
 }) {
   return {
     __kind: "Syntax_Set_Declarations",
-    syntax_deriveLateralOptions: deriveLateralOptions__set_declarations,
+    syntax_deriveLateralOptions: deriveLateralOptions__set,
     syntax_key,
     set_elements,
   };
@@ -36,7 +37,7 @@ function makeSyntax__set_statements({
 }) {
   return {
     __kind: "Syntax_Set_Statements",
-    syntax_deriveLateralOptions: todo,
+    syntax_deriveLateralOptions: deriveLateralOptions__set,
     syntax_key,
     set_elements,
   };
@@ -63,6 +64,7 @@ function makeSyntax__body_inherited({
 }) {
   return {
     __kind: "Syntax_Body_Inherited",
+    syntax_deriveLateralOptions: TODO,
     syntax_key,
   };
 }
@@ -73,7 +75,7 @@ function makeSyntax__token_static_keyword({
 }) {
   return {
     __kind: "Syntax_Token_Static_Keyword",
-    syntax_deriveLateralOptions: todo,
+    syntax_deriveLateralOptions: deriveLateralOptions__token,
     syntax_key,
     static_asciiString,
   };

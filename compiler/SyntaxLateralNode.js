@@ -6,27 +6,30 @@ function makeSyntaxLateralNode__program({
 }) {
   return {
     __kind: "SyntaxLateralNode_Program",
+    lateralNode_deriveNextLateralOptions: _null__irrelevant_,
     lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
     lateralNode_syntax,
   };
 }
 
-function makeSyntaxLateralNode__set({
+function makeSyntaxLateralNode__set_solo({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Set",
-    lateralNode_getLateralTokenMap: _null__irrelevant_,
+    __kind: "SyntaxLateralNode_Set_Solo",
+    lateralNode_deriveNextLateralOptions: _null__irrelevant_,
+    lateralNode_getLateralTokenMap: _null__irrelevant_,    
     lateralNode_syntax,
   };
 }
 
-function makeSyntaxLateralNode__setElement({
+function makeSyntaxLateralNode__set_forward({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_SetElement",
-    lateralNode_getLateralTokenMap: null,
+    __kind: "SyntaxLateralNode_Set_Forward",
+    lateralNode_getLateralTokenMap: _null__irrelevant_,
+	lateralNode_deriveNextLateralOptions: deriveLateralOptions__forward,      
     lateralNode_syntax,
   };
 }
@@ -35,8 +38,9 @@ function makeSyntaxLateralNode__layer_forward({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Forward",
-    lateralNode_getLateralTokenMap: null,
+    __kind: "SyntaxLateralNode_Layer_Forward",
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
+    lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
     lateralNode_syntax,
   };
 }
@@ -45,15 +49,64 @@ function makeSyntaxLateralNode__layer_terminal({
   lateralNode_syntax,
 }) {
   return {
-    __kind: "SyntaxLateralNode_Terminal",
+    __kind: "SyntaxLateralNode_Layer_Terminal",
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__terminal,
+    lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
     lateralNode_syntax,
   };
+}
+
+function makeSyntaxLateralNode__tokens_forward({
+  lateralNode_syntax,
+}) {
+  return {
+    __kind: "SyntaxLateralNode_Token_Forward",
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__forward,
+        lateralNode_getLateralTokenMap: getLateralTokenMap__forward,
+    lateralNode_syntax,
+  };
+}
+
+function makeSyntaxLateralNode__token_terminal({
+  lateralNode_syntax,
+}) {
+  return {
+    __kind: "SyntaxLateralNode_Token_Terminal",
+    lateralNode_deriveNextLateralOptions: deriveNextLateralOptions__terminal,
+        lateralNode_getLateralTokenMap: getLateralTokenMap__terminal,
+    lateralNode_syntax,
+  };
+}
+
+function deriveNextLateralOptions__terminal() {}
+
+function deriveNextLateralOptions__forward({
+	selfSyntaxGraph,
+  inheritedBlockBodyGraph,
+  selfLateralOptionsResult,
+  remainingLayerSyntaxLateralNodes,
+}) {
+  const [
+    nextSyntaxLateralNode,
+    ...nextRemainingLayerSyntaxLateralNodes
+  ] = remainingLayerSyntaxLateralNodes;
+  nextSyntaxLateralNode
+  	.lateralNode_syntax
+  	.syntax_deriveLateralOptions({
+  		inheritedBodyBlockGraph,
+			precedingSyntaxGraph: selfSyntaxGraph,
+			selfSyntaxLateralNode: nextSyntaxLateralNode,
+			precedingLateralOptionsResult: selfLateralOptionsResult,
+			remainingLayerSyntaxLateralNodes: nextRemainingLayerSyntaxLateralNodes
+  	})
 }
 
 export {
   makeSyntaxLateralNode__layer_forward,
   makeSyntaxLateralNode__layer_terminal,
   makeSyntaxLateralNode__program,
-  makeSyntaxLateralNode__set,
-  makeSyntaxLateralNode_setElement,
+  makeSyntaxLateralNode__set_forward,
+  makeSyntaxLateralNode__set_solo,
+  makeSyntaxLateralNode__token_forward,
+  makeSyntaxLateralNode__token_terminal,
 };
