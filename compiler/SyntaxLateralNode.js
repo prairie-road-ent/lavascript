@@ -107,8 +107,8 @@ export {
   makeSyntaxLateralNode__layer_forward,
   makeSyntaxLateralNode__layer_terminal,
   makeSyntaxLateralNode__program,
-  makeSyntaxLateralNode__set_forward,
   makeSyntaxLateralNode__set_declarations,
+  makeSyntaxLateralNode__set_forward,
   makeSyntaxLateralNode__token_forward,
   makeSyntaxLateralNode__token_terminal,
 };

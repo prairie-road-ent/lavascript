@@ -3,8 +3,8 @@ import { getSyntaxGraph__layer, getSyntaxGraph__token } from "./SyntaxGraph.js";
 import {
   makeSyntaxLateralNode__layer_forward,
   makeSyntaxLateralNode__layer_terminal,
-  makeSyntaxLateralNode__set_forward,
   makeSyntaxLateralNode__set_declarations,
+  makeSyntaxLateralNode__set_forward,
   makeSyntaxLateralNode__token_forward,
   makeSyntaxLateralNode__token_terminal,
 } from "./SyntaxLateralNode.js";
@@ -113,11 +113,11 @@ function deriveLateralOptions__body_base({
 }
 
 function deriveLateralOptions__body_inherited({
-	precedingLateralOptionsResult,
-	inheritedBodyBlockGraph
+  precedingLateralOptionsResult,
+  inheritedBodyBlockGraph,
 }) {
-	precedingLateralOptionsResult
-		.push(inheritedBodyBlockGraph)
+  precedingLateralOptionsResult
+    .push(inheritedBodyBlockGraph);
 }
 
 function __deriveLateralOptions__layer_linear({
