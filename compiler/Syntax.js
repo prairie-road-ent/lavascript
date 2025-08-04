@@ -6,6 +6,9 @@ import {
   deriveLateralOptions__set_declarations,
   deriveLateralOptions__token,
 } from "./deriveLateralOptions.js";
+import {
+	spreadOnTokenMap__static
+} from "./spreadOTokenMap.js"
 
 function makeSyntax__program({
   syntax_key,
@@ -77,6 +80,7 @@ function makeSyntax__token_static_keyword({
   return {
     __kind: "Syntax_Token_Static_Keyword",
     syntax_deriveLateralOptions: deriveLateralOptions__token,
+    token_spreadOnTokenMap: spreadOnTokenMap__static,
     syntax_key,
     static_asciiString,
   };
@@ -89,6 +93,7 @@ function makeSyntax__token_static_token({
   return {
     __kind: "Syntax_Token_Static_Token",
     syntax_deriveLateralOptions: deriveLateralOptions__token,
+    token_spreadOnTokenMap: spreadOnTokenMap__static,
     syntax_key,
     static_asciiString,
   };
