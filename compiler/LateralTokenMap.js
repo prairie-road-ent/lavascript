@@ -1,7 +1,7 @@
 import {
+  _asciiCodes__validSource_,
   _asciiCodes__whitespace_,
   _AsciiMap__glyphCodes_,
-  _validSourceGlyphAsciiCodes_,
 } from "./Ascii.js";
 import { _TokenMapAction__finishLayer_ } from "./TokenMapAction.js";
 
@@ -29,12 +29,11 @@ function getLateralTokenMap__forward({
         .graph_syntax
         .token_spreadOnTokenMap({
           tokenMapResult,
-          associatedGraph: someOptionGraph,
-          associatedIndex: optionGraphIndex,
+          associatedOptionGraph: someOptionGraph,
+          associatedOptionIndex: optionGraphIndex,
           selfSyntax: someOptionGraph
             .graph_leadingToken
             .graph_syntax,
-          // TODO ???
         });
     });
   return new Uint32Array(tokenMapResult);
@@ -46,7 +45,7 @@ function getTerminalLateralTokenMap() {
   const tokenMapResult = [
     ..._tokenMapColumnTemplate_,
   ];
-  _validSourceGlyphAsciiCodes_
+  _asciiCodes__validSource_
     .forEach((someValidSourceGlyphAsciiCode) => {
       tokenMapResult[someValidSourceGlyphAsciiCode] =
         _TokenMapAction__finishLayer_

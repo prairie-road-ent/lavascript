@@ -9,7 +9,6 @@ const {
   _TokenMapAction__startLayer_,
   _TokenMapAction__finishLayer_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
-  _tokenMapActions__handleSpreadToken__token_static__terminalGlyph_,
 } = getTokenMapActionConstants();
 
 function getTokenMapActionConstants() {
@@ -31,7 +30,7 @@ function getTokenMapActionConstants() {
       action_baseValue: 3,
       action_shiftedBaseValue: _null__uninitialized_,
     }),
-    makeTokenMapAction__newToken({
+    makeTokenMapAction__startToken({
       action_baseValue: 4,
       action_shiftedBaseValue: _null__uninitialized_,
     }),
@@ -56,17 +55,12 @@ function getTokenMapActionConstants() {
         someTokenMapAction
           .action_handleSpreadToken__token_static__nextGlyph
       );
-  const _tokenMapActions__handleSpreadToken__token_static__terminal_ =
-    tokenMapActions
-      .map((someTokenMapAction) =>
-        someTokenMapAction
-          .action_handleSpreadToken__token_static__terminal
-      );
   const [
     _TokenMapAction__tokenError_,
     _TokenMapAction__skipGlyph_,
     _TokenMapAction__nextGlyph_,
     _TokenMapAction__newToken_,
+    _TokenMapAction__startLayer_,
     _TokenMapAction__finishLayer_,
   ] = tokenMapActions;
   return {
@@ -75,9 +69,9 @@ function getTokenMapActionConstants() {
     _TokenMapAction__skipGlyph_,
     _TokenMapAction__nextGlyph_,
     _TokenMapAction__newToken_,
+    _TokenMapAction__startLayer_,
     _TokenMapAction__finishLayer_,
     _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
-    _tokenMapActions__handleSpreadToken__token_static__terminalGlyph_,
   };
 }
 
@@ -87,7 +81,6 @@ function makeTokenMapAction__tokenError() {
     action_baseValue: 0,
     action_shiftedBaseValue: _null__irrelevant_,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -101,7 +94,6 @@ function makeTokenMapAction__skipGlyph({
     action_baseValue,
     action_shiftedBaseValue,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -125,7 +117,6 @@ function makeTokenMapAction__skipGlyph({
     action_baseValue,
     action_shiftedBaseValue,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -145,11 +136,10 @@ function makeTokenMapAction__newToken({
 }) {
   return {
     __kind: "TokenMapAction_NewToken",
-    skipGlyph_getTokenMapActionCode: getNewTokenTokenMapActionCode,
+    newToken_getTokenMapActionCode: getNewTokenTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -169,11 +159,10 @@ function makeTokenMapAction__startLayer({
 }) {
   return {
     __kind: "TokenMapAction_StartLayer",
-    finishLayer_getTokenMapActionCode: getStartLayerTokenMapActionCode,
+    startLayer_getTokenMapActionCode: getStartLayerTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -197,7 +186,6 @@ function makeTokenMapAction__finishLayer({
     action_baseValue,
     action_shiftedBaseValue,
     action_handleSpreadToken__token_static__nextGlyph: null, // TODO
-    action_handleSpreadToken__token_static__terminal: null, // TODO
   };
 }
 
@@ -230,6 +218,5 @@ export {
   _TokenMapAction__skipGlyph_,
   _TokenMapAction__startLayer_,
   _tokenMapActions__handleSpreadToken__token_static__nextGlyph_,
-  _tokenMapActions__handleSpreadToken__token_static__terminal_,
   getActionCodeBaseValue,
 };

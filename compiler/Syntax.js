@@ -6,9 +6,7 @@ import {
   deriveLateralOptions__set_declarations,
   deriveLateralOptions__token,
 } from "./deriveLateralOptions.js";
-import {
-	spreadOnTokenMap__static
-} from "./spreadOTokenMap.js"
+import { spreadOnTokenMap__static } from "./spreadOTokenMap.js";
 
 function makeSyntax__program({
   syntax_key,

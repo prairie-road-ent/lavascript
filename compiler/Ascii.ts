@@ -213,7 +213,7 @@ const _asciiCodes__digits_ = [
   _AsciiMap__glyphCodes_.__9__,
 ];
 
-const _stringContentAsciiCodes_ = [
+const _asciiCodes__stringContent_ = [
   _AsciiMap__glyphCodes_.__space__,
   _AsciiMap__glyphCodes_.__exclamation__,
   _AsciiMap__glyphCodes_.__doubleQuote__,
@@ -252,7 +252,7 @@ const _stringContentAsciiCodes_ = [
   ..._asciiCodes__digits_,
 ];
 
-const _validSourceGlyphAsciiCodes_ = [
+const _asciiCodes__validSource_ = [
   _AsciiMap__glyphCodes_.__horizontalTab__,
   _AsciiMap__glyphCodes_.__newLine__,
   _AsciiMap__glyphCodes_.__space__,
@@ -285,10 +285,17 @@ const _validSourceGlyphAsciiCodes_ = [
   ..._asciiCodes__digits_,
 ];
 
+const _asciiCodes__token_static__terminal_default_ = _asciiCodes__validSource_
+  .filter((someValidSourceCode) =>
+    !_asciiCodes__whitespace_
+      .includes(someValidSourceCode)
+  );
+
 export {
+  _asciiCodes__stringContent_,
+  _asciiCodes__token_static__terminal_default_,
+  _asciiCodes__validSource_,
   _asciiCodes__whitespace_,
   _AsciiMap__glyphCodes_,
   _AsciiMap__glyphStrings_,
-  _stringContentAsciiCodes_,
-  _validSourceGlyphAsciiCodes_,
 };

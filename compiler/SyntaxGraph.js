@@ -1,6 +1,10 @@
 import { _programSyntax__lavascript_ } from "./Syntax.js";
 import { _null__irrelevant_, _uninitializedNull_ } from "./general.js";
 import { makeSyntaxLateralNode__program } from "./SyntaxLateralNode.js";
+import {
+  _TokenMapAction__newToken_,
+  _TokenMapAction__startLayer_,
+} from "./TokenMapAction.js";
 
 function makeSyntaxGraph__program({
   graph_syntax,
@@ -24,7 +28,8 @@ function makeSyntaxGraph__layer({
 }) {
   return {
     __kind: "SyntaxGraph_Child_Layer",
-    child_getTerminalTokenMapActionCode: todo,
+    child_getTerminalTokenMapActionCode: _TokenMapAction__startLayer_
+      .startLayer_getTokenMapActionCode,
     graph_syntax,
     graph_lateralOptions,
     graph_lateralTokenMap,
@@ -41,13 +46,15 @@ function makeSyntaxGraph__token({
 }) {
   const tokenSyntaxGraphResult = {
     __kind: "SyntaxGraph_Child_Token",
-    child_getTerminalTokenMapActionCode: todo,
+    child_getTerminalTokenMapActionCode: _TokenMapAction__newToken_
+      .newToken_getTokenMapActionCode,
     graph_syntax,
     graph_lateralOptions,
     graph_lateralTokenMap,
     child_leadingToken: _uninitializedNull_,
   };
-  tokenSyntaxGraphResult.child_leadingToken = tokenSyntaxGraphResult;
+  tokenSyntaxGraphResult
+    .child_leadingToken = tokenSyntaxGraphResult;
   return tokenSyntaxGraphResult;
 }
 
