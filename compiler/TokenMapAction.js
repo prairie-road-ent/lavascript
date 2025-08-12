@@ -103,7 +103,6 @@ function makeTokenMapAction__tokenError() {
 }
 
 function handleParseMatch__tokenError(spreadState) {
-
   throw "token error";
 }
 

@@ -4,7 +4,7 @@ import {
   getActionCodeBaseValue,
 } from "./TokenMapAction.js";
 import {
-  _asciiCodes__token_static__terminal_default_,
+  _asciiCodes__validSource_,
   _asciiCodes__whitespace_,
 } from "./Ascii.js";
 
@@ -77,8 +77,8 @@ function spreadOnTokenMap__static({
                 .graph_syntax,
             });
         }, [])
-      // lazily assign terminal glyph codes for terminal static token. basically target/write all glyphs minus postfix glyphs (whitespace) with terminal codes in terminal column even if it doesnt make since. this works because static tokens are deterministic from the parsers view and any syntax errors can be handled downstream
-      : _asciiCodes__token_static__terminal_default_;
+      // lazily assign terminal glyph codes for terminal static token. basically target/write all glyphs including (overwrite) postfix glyphs (whitespace) with terminal codes in terminal column even if it doesnt make since. this works because static tokens are deterministic from the parsers view and any syntax errors can be handled downstream
+      : _asciiCodes__validSource_;
   terminalAsciiCodes
     .forEach((someTerminalAsciiCode) => {
       spreadState

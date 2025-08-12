@@ -285,15 +285,8 @@ const _asciiCodes__validSource_ = [
   ..._asciiCodes__digits_,
 ];
 
-const _asciiCodes__token_static__terminal_default_ = _asciiCodes__validSource_
-  .filter((someValidSourceCode) =>
-    !_asciiCodes__whitespace_
-      .includes(someValidSourceCode)
-  );
-
 export {
   _asciiCodes__stringContent_,
-  _asciiCodes__token_static__terminal_default_,
   _asciiCodes__validSource_,
   _asciiCodes__whitespace_,
   _AsciiMap__glyphCodes_,
