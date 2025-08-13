@@ -4,6 +4,7 @@ import {
   _tokenMapActions__handleParseMatch_,
   getActionCodeBaseValue,
 } from "./TokenMapAction.js";
+import { _null__uninitialized_ } from './general.js'
 
 function parseProgram__lavascript__deno({
   programStartPath,
@@ -51,7 +52,16 @@ function __parseProgramModule({
     currentGraph: programSyntaxGraph__,
     currentBaseGraph: programSyntaxGraph__,
     baseGraphStack: [],
+    // TODO setup syntaxNodeResult stuff
+    currentSyntaxNodeResult: _null__uninitialized_,
+    syntaxNodeResultStack: [],
   };
+  parseState
+    .currentSyntaxNodeResult = parseState
+      .currentBaseGraph
+      .graph_syntax
+      .base_initializeSyntaxNodeResult(parseState);
+  ///
   while (parseState.moduleByteIndex < moduleBytes.byteLength) {
     parseState.moduleByteAsciiCode = moduleBytes[parseState.moduleByteIndex];
     console.log(
@@ -60,8 +70,10 @@ function __parseProgramModule({
       }`,
     );
     updateParseState(parseState);
-    parseState.moduleByteIndex = parseState.moduleByteIndex + 1;
+    parseState
+      .moduleByteIndex = parseState.moduleByteIndex + 1;
   }
+  console.log(parseState.currentSyntaxNodeResult)
 }
 
 function updateParseState(

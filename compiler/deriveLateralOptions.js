@@ -81,12 +81,12 @@ function deriveLateralOptions__set({
     });
 }
 
-function deriveLateralOptions__body_base({
+function deriveLateralOptions__body({
   selfSyntaxLateralNode,
   precedingLateralOptionsResult,
   remainingLayerSyntaxLateralNodes,
 }) {
-  const blockBaseGraphResult = {};
+  const blockBodyGraphResult = {};
   __deriveLateralOptions__layer_linear({
     // precedingSyntaxGraph,
     pullForwardPossibleLateralOptions__:
@@ -94,23 +94,23 @@ function deriveLateralOptions__body_base({
     selfSyntaxLateralNode,
     precedingLateralOptionsResult,
     remainingLayerSyntaxLateralNodes,
-    layerSyntaxGraphResult: blockBaseGraphResult,
-    inheritedBlockBodyGraph: blockBaseGraphResult,
+    layerSyntaxGraphResult: blockBodyGraphResult,
+    inheritedBlockBodyGraph: blockBodyGraphResult,
     entryTokenLateralNode: makeSyntaxLateralNode__token_forward({
       lateralNode_syntax: selfSyntaxLateralNode
         .lateralNode_syntax
-        .base_startDelimiter,
+        .body_startDelimiter,
     }),
     entryTokenRemainingLayerSyntaxLateralNodes: [
       makeSyntaxLateralNode__set_forward({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
-          .base_statements,
+          .body_statements,
       }),
       makeSyntaxLateralNode__token_terminal({
         lateralNode_syntax: selfSyntaxLateralNode
           .lateralNode_syntax
-          .base_endDelimiter,
+          .body_endDelimiter,
       }),
     ],
   });
@@ -292,7 +292,7 @@ function deriveLateralOptions__declaration_startBlock({
 }
 
 export {
-  deriveLateralOptions__body_base,
+  deriveLateralOptions__body,
   deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,

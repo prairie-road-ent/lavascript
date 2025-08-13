@@ -196,11 +196,19 @@ function handleParseMatch__newToken(
   parseState,
 ) {
   parseState
-    .currentGraph = parseState.currentGraph.graph_lateralOptions[
-      getActionCodeData(
-        parseState.tokenMapActionCode,
-      )
-    ];
+    .currentGraph = parseState
+      .currentGraph
+      .graph_lateralOptions[
+        getActionCodeData(
+          parseState.tokenMapActionCode,
+        )
+      ];
+  // TODO handle new token
+  parseState
+    .currentBaseGraph
+    .graph_syntax
+    .base_handleNewToken(parseState);
+  ///
   resetTokenParseState(parseState);
   updateParseState(parseState);
 }
@@ -237,10 +245,33 @@ function handleParseMatch__startLayer(
     .baseGraphStack
     .push(parseState.currentBaseGraph);
   parseState
-    .currentBaseGraph = parseState.currentGraph
-      .graph_lateralOptions[getActionCodeData(parseState.tokenMapActionCode)];
+    .currentBaseGraph = parseState
+      .currentGraph
+      .graph_lateralOptions[
+        getActionCodeData(
+          parseState
+            .tokenMapActionCode,
+        )
+      ];
+  // TODO initialize syntax node result
   parseState
-    .currentGraph = parseState.currentBaseGraph.layer_entryToken;
+    .syntaxNodeResultStack
+    .push(
+      parseState
+        .currentSyntaxNodeResult,
+    );
+  parseState
+    .currentSyntaxNodeResult = parseState
+      .currentBaseGraph
+      .graph_syntax
+      .base_initializeSyntaxNodeResult(
+        parseState,
+      );
+  ///
+  parseState
+    .currentGraph = parseState
+      .currentBaseGraph
+      .layer_entryToken;
   resetTokenParseState(parseState);
   updateParseState(parseState);
 }
@@ -273,8 +304,30 @@ function makeTokenMapAction__finishLayer({
 function handleParseMatch__finishLayer(
   parseState,
 ) {
-  parseState.currentGraph = parseState.currentBaseGraph.layer_return;
-  parseState.currentBaseGraph = parseState.baseGraphStack.pop();
+  parseState
+    .currentGraph = parseState
+      .currentBaseGraph
+      .layer_return;
+  parseState
+    .currentBaseGraph = parseState
+      .baseGraphStack
+      .pop();
+  // TODO submit base parse result
+  const baseSyntaxNodeResult = parseState
+    .syntaxNodeResultStack
+    .pop();
+  parseState
+    .currentBaseGraph
+    .graph_syntax
+    .base_handleNewSyntaxNode(
+      baseSyntaxNodeResult,
+      parseState
+        .currentSyntaxNodeResult,
+    );
+  parseState
+    .currentSyntaxNodeResult = baseSyntaxNodeResult;
+  ///
+  resetTokenParseState(parseState);
   updateParseState(parseState);
 }
 

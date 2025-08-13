@@ -1,5 +1,5 @@
 import {
-  deriveLateralOptions__body_base,
+  deriveLateralOptions__body,
   deriveLateralOptions__body_inherited,
   deriveLateralOptions__declaration_startBlock,
   deriveLateralOptions__program,
@@ -8,17 +8,41 @@ import {
 } from "./deriveLateralOptions.js";
 import { spreadOnTokenMap__static } from "./spreadOnTokenMap.js";
 import { _AsciiMap__glyphStrings_ } from "./Ascii.js";
+import { _null__irrelevant_, _null__uninitialized_ } from "./general.js"
 
 function makeSyntax__program({
   syntax_key,
   program_declarations,
 }) {
   return {
-    __kind: "Syntax_Program",
+    __kind: "Syntax_Base_Program",
     syntax_deriveLateralOptions: deriveLateralOptions__program,
+    base_initializeSyntaxNodeResult: initializeSyntaxNodeResult__program,
+    base_handleNewToken: _null__irrelevant_,
+    base_handleNewSyntaxNode: handleNewSyntaxNode__program,
     syntax_key,
     program_declarations,
   };
+}
+
+function initializeSyntaxNodeResult__program() {
+	return {
+		__kind: 'SyntaxNode_Program',
+		program_declarations: {}
+	}
+}
+
+function handleNewSyntaxNode__program(
+	programSyntaxNodeResult,
+	newSyntaxNode
+) {
+	if (newSyntaxNode.__declaration) {
+		programSyntaxNodeResult
+			.program_declarations[newSyntaxNode.node_key] = newSyntaxNode
+	}
+	else {
+		throw 'invalid path: handleNewSyntaxNode__program'
+	}
 }
 
 function makeSyntax__set_declarations({
@@ -46,19 +70,25 @@ function makeSyntax__set_statements({
   };
 }
 
-function makeSyntax__body_base({
+function makeSyntax__body({
   syntax_key,
-  base_startDelimiter,
-  base_endDelimiter,
-  base_statements,
+  base_initializeSyntaxNodeResult,
+  base_handleNewToken,
+  base_handleNewSyntaxNode,
+  body_startDelimiter,
+  body_endDelimiter,
+  body_statements,
 }) {
   return {
-    __kind: "Syntax_Body_Base",
-    syntax_deriveLateralOptions: deriveLateralOptions__body_base,
+    __kind: "Syntax_Base_Layer_Body",
+    syntax_deriveLateralOptions: deriveLateralOptions__body,
     syntax_key,
-    base_startDelimiter,
-    base_endDelimiter,
-    base_statements,
+    base_initializeSyntaxNodeResult,
+    base_handleNewToken,
+    base_handleNewSyntaxNode,
+    body_startDelimiter,
+    body_endDelimiter,
+    body_statements,
   };
 }
 
@@ -144,23 +174,71 @@ const _programSyntax__lavascript_ = makeSyntax__program({
 
 function makeSyntax__declaration_startBlock() {
   return {
-    __kind: "Syntax_Declaration_StartBlock",
+    __kind: "Syntax_Base_Layer_Declaration_StartBlock",
     syntax_key: "declaration_startBlock",
     syntax_deriveLateralOptions: deriveLateralOptions__declaration_startBlock,
+    base_initializeSyntaxNodeResult: initializeSyntaxNodeResult__startBlock,
+    base_handleNewToken: _null__irrelevant_,
+    base_handleNewSyntaxNode: handleNewSyntaxNode__startBlock,
     declaration_keyword: _SyntaxMap__keywords_
       .__start__,
-    startBlock_body: makeSyntax__body_base({
+    startBlock_body: makeSyntax__body({
       syntax_key: "startBlock_body",
-      base_startDelimiter: _SyntaxMap__delimiters_
+      base_initializeSyntaxNodeResult: initializeSyntaxNodeResult__startBlock_body,
+      base_handleNewToken: handleNewToken__startBlock_body,
+      base_handleNewSyntaxNode: handleNewSyntaxNode__startBlock_body,
+      body_startDelimiter: _SyntaxMap__delimiters_
         .__leftCurlyBrace__,
-      base_endDelimiter: _SyntaxMap__delimiters_
+      body_endDelimiter: _SyntaxMap__delimiters_
         .__rightCurlyBrace__,
-      base_statements: makeSyntax__set_statements({
+      body_statements: makeSyntax__set_statements({
         syntax_key: "startBlock_statements",
         set_elements: [],
       }),
     }),
   };
+}
+
+function initializeSyntaxNodeResult__startBlock() {
+	return {
+		__kind: 'SyntaxNode_Declaration_StartBlock',
+		__declaration: true,
+		node_key: 'declaration_startBlock',
+		block_body: _null__uninitialized_
+	}
+}
+
+function handleNewSyntaxNode__startBlock(
+	startBlockSyntaxNodeResult,
+	newSyntaxNode
+) {
+	if (newSyntaxNode.__blockBody) {
+		startBlockSyntaxNodeResult
+			.block_body = newSyntaxNode
+	}
+	else {
+		throw 'invalid path: handleNewSyntaxNode__startBlock'
+	}
+}
+
+function initializeSyntaxNodeResult__startBlock_body() {
+	return {
+		__kind: 'SyntaxNode_StartBlockBody',
+		__blockBody: true,
+		node_key: 'startBlock_body',
+		body_statements: []
+	}
+}
+
+function handleNewToken__startBlock_body() {
+	// no operation
+}
+
+function handleNewSyntaxNode__startBlock_body(
+	baseSyntaxNodeResult,
+	currentSyntaxNodeResult
+) {
+	// TODO
 }
 
 export { _programSyntax__lavascript_ };
